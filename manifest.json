@@ -1,0 +1,17 @@
+{
+  "name": "خزانتي",
+  "short_name": "خزانتي",
+  "start_url": "/khazanati-app/",
+  "scope": "/khazanati-app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
