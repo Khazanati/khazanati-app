@@ -664,14 +664,15 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
       <div class="field">
         <label class="field-label" for="input-item-category">الفئة</label>
         <select class="select" id="input-item-category" onchange="refreshAddPreview()">
-          <option value="tops">بلوزات وقمصان</option>
+          <option value="tops">بلايز وقمصان</option>
           <option value="pants">بناطيل</option>
           <option value="skirts">تنانير</option>
           <option value="dresses">فساتين</option>
+          <option value="abayas">عبايات وجلابيب</option>
           <option value="jackets">جاكيتات ومعاطف</option>
           <option value="shoes">أحذية</option>
           <option value="bags">حقائب</option>
-          <option value="hijabs">حجاب وشالات</option>
+          <option value="hijabs">أوشحة وشالات</option>
           <option value="accessories">إكسسوارات</option>
         </select>
       </div>
@@ -771,7 +772,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
       </div>
       <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
         <button type="button" class="btn btn-secondary" onclick="randomizeBuilderOutfit()"><i data-lucide="shuffle" width="17" height="17"></i> تنسيق عشوائي</button>
-        <button type="button" class="btn btn-secondary" onclick="toggleBuilderDressMode()" id="btn-dress-mode">التبديل إلى الفستان</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleBuilderDressMode()" id="btn-dress-mode">التبديل إلى الفستان / العباية</button>
       </div>
     </div>
     <div class="builder-layout">
@@ -1005,25 +1006,26 @@ async function loadAllPhotosFromDB() {
 }
 
 /* ==========================================================
-   الثوابت والألوان المعتمدة
+   الثوابت، الفئات، والألوان المعتمدة
    ========================================================== */
 const CATEGORIES = {
   all: { label: 'الكل', icon: 'layout-grid' },
-  tops: { label: 'بلوزات وقمصان', icon: 'shirt' },
+  tops: { label: 'بلايز وقمصان', icon: 'shirt' },
   pants: { label: 'بناطيل', icon: 'scissors' },
   skirts: { label: 'تنانير', icon: 'sparkles' },
   dresses: { label: 'فساتين', icon: 'heart' },
+  abayas: { label: 'عبايات وجلابيب', icon: 'crown' },
   jackets: { label: 'جاكيتات ومعاطف', icon: 'cloud-sun' },
   shoes: { label: 'أحذية', icon: 'footprints' },
   bags: { label: 'حقائب', icon: 'shopping-bag' },
-  hijabs: { label: 'حجاب وشالات', icon: 'wind' },
+  hijabs: { label: 'أوشحة وشالات', icon: 'wind' },
   accessories: { label: 'إكسسوارات', icon: 'watch' }
 };
 
 const COLORS = {
   pink:   { name: 'وردي',     hex: '#f5cfd6', shade: '#dfaab4', pairs: ['beige', 'white', 'grey', 'brown', 'black', 'blue'] },
   beige:  { name: 'بيج',      hex: '#e2cfb4', shade: '#c4ae8f', pairs: ['pink', 'honey', 'white', 'grey', 'brown', 'black', 'green', 'maroon'] },
-  honey:  { name: 'عسلي',     hex: '#d6a449', shade: '#b3822d', pairs: ['beige', 'white', 'brown', 'black', 'green'] },
+  honey:  { name: 'عسلي',     hex: '#b8732a', shade: '#8f5518', pairs: ['beige', 'white', 'brown', 'black', 'green'] },
   white:  { name: 'أبيض',     hex: '#fcfbfa', shade: '#e2dcd6', pairs: ['pink', 'beige', 'honey', 'grey', 'brown', 'black', 'blue', 'green', 'yellow', 'red', 'maroon', 'orange'] },
   grey:   { name: 'سكني',     hex: '#b5b2b0', shade: '#8f8b88', pairs: ['pink', 'beige', 'white', 'black', 'blue', 'maroon'] },
   brown:  { name: 'بني',      hex: '#6d4a3a', shade: '#4e3327', pairs: ['pink', 'beige', 'honey', 'white', 'green', 'yellow'] },
@@ -1032,7 +1034,7 @@ const COLORS = {
   green:  { name: 'أخضر',     hex: '#8ca68c', shade: '#688268', pairs: ['beige', 'honey', 'white', 'brown', 'black'] },
   yellow: { name: 'أصفر',     hex: '#ebd059', shade: '#c7ab32', pairs: ['white', 'brown', 'black', 'blue'] },
   red:    { name: 'أحمر',     hex: '#c9433d', shade: '#9e2e29', pairs: ['white', 'black', 'beige'] },
-  maroon: { name: 'نهدي',     hex: '#6e2636', shade: '#4d1824', pairs: ['beige', 'white', 'grey', 'black'] },
+  maroon: { name: 'نهدي',     hex: '#5c1638', shade: '#3e0d25', pairs: ['beige', 'white', 'grey', 'black'] },
   orange: { name: 'برتقالي',  hex: '#e0823d', shade: '#b86223', pairs: ['white', 'black', 'beige', 'blue'] }
 };
 
@@ -1090,6 +1092,7 @@ function getDefaultWardrobe() {
     { id: 'item-7', name: 'تنورة ساتان انسيابية طويلة', category: 'skirts', color: 'beige', season: 'all', style: 'classic', wears: 7, variant: 2 },
     { id: 'item-8', name: 'فستان سهرة ميدي بحزام خصر', category: 'dresses', color: 'maroon', season: 'summer', style: 'evening', wears: 3, variant: 1 },
     { id: 'item-9', name: 'فستان كتان صيفي ناعم', category: 'dresses', color: 'honey', season: 'summer', style: 'casual', wears: 8, variant: 2 },
+    { id: 'item-21', name: 'عباية سوداء بتطريز ناعم', category: 'abayas', color: 'black', season: 'all', style: 'classic', wears: 10, variant: 1 },
     { id: 'item-10', name: 'بليزر مفصل بأزرار أنيقة', category: 'jackets', color: 'beige', season: 'autumn', style: 'work', wears: 10, variant: 1 },
     { id: 'item-11', name: 'معطف ترنش كلاسيكي طويل', category: 'jackets', color: 'brown', season: 'winter', style: 'classic', wears: 4, variant: 2 },
     { id: 'item-12', name: 'حذاء كعب منخفض بسير خلفي', category: 'shoes', color: 'black', season: 'all', style: 'work', wears: 9, variant: 1 },
@@ -1097,8 +1100,8 @@ function getDefaultWardrobe() {
     { id: 'item-14', name: 'صندل سهرة أنيق', category: 'shoes', color: 'grey', season: 'summer', style: 'evening', wears: 2, variant: 3 },
     { id: 'item-15', name: 'حقيبة مبطنة بسلسلة', category: 'bags', color: 'pink', season: 'all', style: 'evening', wears: 8, variant: 1 },
     { id: 'item-16', name: 'حقيبة عمل جلدية متوسطة', category: 'bags', color: 'brown', season: 'all', style: 'work', wears: 15, variant: 2 },
-    { id: 'item-17', name: 'شيلة شيفون حريري ناعم', category: 'hijabs', color: 'beige', season: 'all', style: 'classic', wears: 16, variant: 1 },
-    { id: 'item-18', name: 'طرحة مودال يومية خفيفة', category: 'hijabs', color: 'pink', season: 'spring', style: 'casual', wears: 7, variant: 2 },
+    { id: 'item-17', name: 'وشاح شيفون حريري ناعم', category: 'hijabs', color: 'beige', season: 'all', style: 'classic', wears: 16, variant: 1 },
+    { id: 'item-18', name: 'شال مودال يومي خفيف', category: 'hijabs', color: 'pink', season: 'spring', style: 'casual', wears: 7, variant: 2 },
     { id: 'item-19', name: 'ساعة بمينا لؤلؤية', category: 'accessories', color: 'grey', season: 'all', style: 'classic', wears: 18, variant: 1 },
     { id: 'item-20', name: 'نظارة شمسية بإطار ناعم', category: 'accessories', color: 'black', season: 'summer', style: 'casual', wears: 1, variant: 2 }
   ];
@@ -1310,7 +1313,7 @@ function renderGarmentSvg(category, colorKey, variant = 1) {
   }
   if (category === 'pants') return `<svg viewBox="0 0 120 120"><path d="M36 16 L84 16 L90 104 L65 104 L60 48 L55 104 L30 104 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="36" y="16" width="48" height="9" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
   if (category === 'skirts') return `<svg viewBox="0 0 120 120"><path d="M40 18 L80 18 L96 102 C75 107, 45 107, 24 102 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="40" y="18" width="40" height="8" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
-  if (category === 'dresses') return `<svg viewBox="0 0 120 120"><path d="M44 16 L32 24 L20 48 L32 52 L38 36 L40 52 L24 104 C48 110, 72 110, 96 104 L80 52 L82 36 L88 52 L100 48 L88 24 L76 16 C69 24, 51 24, 44 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="39" y="50" width="42" height="6" rx="2" fill="${rose}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
+  if (category === 'dresses' || category === 'abayas') return `<svg viewBox="0 0 120 120"><path d="M44 16 L32 24 L20 48 L32 52 L38 36 L40 52 L24 104 C48 110, 72 110, 96 104 L80 52 L82 36 L88 52 L100 48 L88 24 L76 16 C69 24, 51 24, 44 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="39" y="50" width="42" height="6" rx="2" fill="${rose}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
   if (category === 'jackets') return `<svg viewBox="0 0 120 120"><path d="M40 18 L20 28 L12 82 L26 86 L34 46 L34 102 L58 102 L58 46 L62 46 L62 102 L86 102 L86 46 L94 86 L108 82 L100 28 L80 18 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="52" cy="66" r="2.6" fill="${rose}"/><circle cx="68" cy="66" r="2.6" fill="${rose}"/></svg>`;
   if (category === 'shoes') return `<svg viewBox="0 0 120 120"><path d="M20 76 C24 58, 40 50, 54 64 C66 76, 86 78, 102 82 C106 84, 106 90, 96 92 L24 92 C20 92, 18 84, 20 76 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M24 92 L24 102 L32 102 L34 92" fill="${rose}" stroke="${stroke}" stroke-width="1.6"/></svg>`;
   if (category === 'bags') return `<svg viewBox="0 0 120 120"><path d="M42 42 C42 24, 78 24, 78 42" fill="none" stroke="${rose}" stroke-width="3.5"/><rect x="24" y="42" width="72" height="56" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="54" y="59" width="12" height="10" rx="3" fill="${rose}" stroke="${stroke}" stroke-width="1.5"/></svg>`;
@@ -1538,7 +1541,7 @@ async function deleteWardrobeItem(id, btnEl) {
 }
 function sendItemToBuilder(id) {
   const it = getItemById(id); if (!it) return;
-  const map = { tops: 'top', pants: 'bottom', skirts: 'bottom', dresses: 'dress', jackets: 'jacket', shoes: 'shoes', bags: 'bag', hijabs: 'hijab', accessories: 'accessories' };
+  const map = { tops: 'top', pants: 'bottom', skirts: 'bottom', dresses: 'dress', abayas: 'dress', jackets: 'jacket', shoes: 'shoes', bags: 'bag', hijabs: 'hijab', accessories: 'accessories' };
   const slot = map[it.category] || 'top';
   builderMode = slot === 'dress' ? 'dress' : (slot === 'top' || slot === 'bottom' ? 'separates' : builderMode);
   builderSlots[slot] = it.id; activeBuilderSlot = slot;
@@ -1546,18 +1549,18 @@ function sendItemToBuilder(id) {
 }
 function getSlotConfig() {
   if (builderMode === 'dress') return [
-    { key: 'dress', label: 'الفستان', categories: ['dresses'], optional: false },
+    { key: 'dress', label: 'الفستان / العباية', categories: ['dresses', 'abayas'], optional: false },
     { key: 'jacket', label: 'الجاكيت / المعطف', categories: ['jackets'], optional: true },
-    { key: 'hijab', label: 'الحجاب / الشال', categories: ['hijabs'], optional: true },
+    { key: 'hijab', label: 'الوشاح / الشال', categories: ['hijabs'], optional: true },
     { key: 'bag', label: 'الحقيبة', categories: ['bags'], optional: false },
     { key: 'shoes', label: 'الحذاء', categories: ['shoes'], optional: false },
     { key: 'accessories', label: 'الإكسسوارات', categories: ['accessories'], optional: true }
   ];
   return [
-    { key: 'top', label: 'القطعة العلوية', categories: ['tops'], optional: false },
+    { key: 'top', label: 'البلايز / القمصان', categories: ['tops'], optional: false },
     { key: 'bottom', label: 'القطعة السفلية', categories: ['pants', 'skirts'], optional: false },
     { key: 'jacket', label: 'الجاكيت / المعطف', categories: ['jackets'], optional: true },
-    { key: 'hijab', label: 'الحجاب / الشال', categories: ['hijabs'], optional: true },
+    { key: 'hijab', label: 'الوشاح / الشال', categories: ['hijabs'], optional: true },
     { key: 'bag', label: 'الحقيبة', categories: ['bags'], optional: false },
     { key: 'shoes', label: 'الحذاء', categories: ['shoes'], optional: false },
     { key: 'accessories', label: 'الإكسسوارات', categories: ['accessories'], optional: true }
@@ -1594,7 +1597,7 @@ function evaluateOutfitHarmony(slots) {
 }
 function renderBuilderView() {
   const cfg = getSlotConfig();
-  document.getElementById('btn-dress-mode').textContent = builderMode === 'dress' ? 'التبديل إلى القطعتين' : 'التبديل إلى الفستان';
+  document.getElementById('btn-dress-mode').textContent = builderMode === 'dress' ? 'التبديل إلى القطعتين' : 'التبديل إلى الفستان / العباية';
   document.getElementById('builder-slots-board').innerHTML = cfg.map((slot) => {
     const it = builderSlots[slot.key] ? getItemById(builderSlots[slot.key]) : null;
     return `<div class="slot-card ${activeBuilderSlot === slot.key ? 'is-selected' : ''}">
@@ -1621,7 +1624,7 @@ function renderBuilderView() {
 }
 function buildSmartOutfitSlots({ occasion = 'casual', season = 'all', mood = 'soft', forceItemId = null } = {}) {
   const forced = forceItemId ? getItemById(forceItemId) : null;
-  const useDress = forced ? forced.category === 'dresses' : (occasion === 'weddings' || occasion === 'parties') && getItemsByCategory('dresses').length > 0 && Math.random() > 0.4;
+  const useDress = forced ? (forced.category === 'dresses' || forced.category === 'abayas') : (occasion === 'weddings' || occasion === 'parties') && (getItemsByCategory('dresses').length + getItemsByCategory('abayas').length) > 0 && Math.random() > 0.4;
   const pick = (cats) => {
     if (forced && cats.includes(forced.category)) return forced.id;
     const pool = appState.items.filter((it) => cats.includes(it.category));
@@ -1629,7 +1632,7 @@ function buildSmartOutfitSlots({ occasion = 'casual', season = 'all', mood = 'so
     return pool.sort((a, b) => (b.wears || 0) - (a.wears || 0))[Math.floor(Math.random() * Math.min(3, pool.length))].id;
   };
   const slots = {};
-  if (useDress) slots.dress = pick(['dresses']);
+  if (useDress) slots.dress = pick(['dresses', 'abayas']);
   else { slots.top = pick(['tops']); slots.bottom = pick(['pants', 'skirts']); }
   slots.jacket = (season === 'winter' || occasion === 'work') ? pick(['jackets']) : null;
   slots.hijab = pick(['hijabs']); slots.bag = pick(['bags']); slots.shoes = pick(['shoes']);
