@@ -1,1700 +1,1702 @@
 <!doctype html>
-‏<html lang="ar" dir="rtl">
-‏<head>
-‏  <meta charset="UTF-8">
-‏  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-‏  <meta name="theme-color" content="#9c5b53">
-‏  <meta name="apple-mobile-web-app-capable" content="yes">
-‏  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-‏  <title>خزانتي – My Wardrobe | منسّق الأزياء والخزانة الذكية</title>
-‏  <link rel="manifest" href="./manifest.json">
-‏  <link rel="preconnect" href="https://fonts.googleapis.com">
-‏  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-‏  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-‏  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-‏  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-‏  <!-- Google Identity Services لربط Google Drive -->
-‏  <script src="https://accounts.google.com/gsi/client" async defer></script>
-‏  <style>
-‏    :root {
-‏      color-scheme: light;
-‏      --background: #fbf8f5;
-‏      --surface-container-low: #ffffff;
-‏      --surface-container: #f5ebe6;
-‏      --surface-container-high: #eedcd5;
-‏      --surface-blush: #f9e9ea;
-‏      --surface-beige: #f0e6dc;
-‏      --on-surface: #241b19;
-‏      --on-surface-variant: #65524d;
-‏      --outline: #c79a90;
-‏      --outline-variant: #eadfd9;
-‏      --primary: #9c5b53;
-‏      --primary-hover: #834841;
-‏      --on-primary: #ffffff;
-‏      --primary-container: #f7e4e2;
-‏      --on-primary-container: #66312b;
-‏      --secondary: #7e5d4a;
-‏      --tertiary: #d4a59a;
-‏      --rose-gold-foil: linear-gradient(135deg, #c89186 0%, #e5c0b7 48%, #b3786d 100%);
-‏      --blush-gradient: linear-gradient(145deg, #fdfaf8 0%, #f8eae8 100%);
-‏      --positive: #3b6950;
-‏      --positive-bg: #e8f2ec;
-‏      --warning: #8f6224;
-‏      --warning-bg: #f9f0e2;
-‏      --error: #9a2b22;
-‏      --error-bg: #fae9e7;
-‏      --focus: #9c5b53;
-‏      --font-headline: 'Amiri', 'Noto Sans Arabic', serif;
-‏      --font-body: 'Noto Sans Arabic', sans-serif;
-‏      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.55rem);
-‏      --headline-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.65rem);
-‏      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-‏      --label-size: 0.78rem;
-‏      --rounded-sm: 10px;
-‏      --rounded: 16px;
-‏      --rounded-lg: 22px;
-‏      --rounded-full: 9999px;
-‏      --shadow-card: 0 4px 18px rgba(102, 49, 43, 0.055);
-‏      --shadow-hover: 0 12px 30px rgba(102, 49, 43, 0.10);
-‏      --shadow-soft: 0 2px 10px rgba(102, 49, 43, 0.04);
-‏      --space-xs: 0.25rem;
-‏      --space-sm: 0.5rem;
-‏      --space-md: 1rem;
-‏      --space-lg: 1.5rem;
-‏      --space-xl: 2.25rem;
-‏      --space-2xl: 3.5rem;
-‏      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-‏      --dur-micro: 130ms;
-‏      --dur-short: 240ms;
-‏      --dur-long: 420ms;
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9c5b53">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>خزانتي – My Wardrobe | منسّق الأزياء والخزانة الذكية</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <!-- Google Identity Services لربط Google Drive -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fbf8f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5ebe6;
+      --surface-container-high: #eedcd5;
+      --surface-blush: #f9e9ea;
+      --surface-beige: #f0e6dc;
+      --on-surface: #241b19;
+      --on-surface-variant: #65524d;
+      --outline: #c79a90;
+      --outline-variant: #eadfd9;
+      --primary: #9c5b53;
+      --primary-hover: #834841;
+      --on-primary: #ffffff;
+      --primary-container: #f7e4e2;
+      --on-primary-container: #66312b;
+      --secondary: #7e5d4a;
+      --tertiary: #d4a59a;
+      --rose-gold-foil: linear-gradient(135deg, #c89186 0%, #e5c0b7 48%, #b3786d 100%);
+      --blush-gradient: linear-gradient(145deg, #fdfaf8 0%, #f8eae8 100%);
+      --positive: #3b6950;
+      --positive-bg: #e8f2ec;
+      --warning: #8f6224;
+      --warning-bg: #f9f0e2;
+      --error: #9a2b22;
+      --error-bg: #fae9e7;
+      --focus: #9c5b53;
+      --font-headline: 'Amiri', 'Noto Sans Arabic', serif;
+      --font-body: 'Noto Sans Arabic', sans-serif;
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.55rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.65rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+      --rounded-sm: 10px;
+      --rounded: 16px;
+      --rounded-lg: 22px;
+      --rounded-full: 9999px;
+      --shadow-card: 0 4px 18px rgba(102, 49, 43, 0.055);
+      --shadow-hover: 0 12px 30px rgba(102, 49, 43, 0.10);
+      --shadow-soft: 0 2px 10px rgba(102, 49, 43, 0.04);
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 130ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
     }
 
-‏    *, *::before, *::after { box-sizing: border-box; }
-‏    html, body {
-‏      overflow-x: clip;
-‏      margin: 0;
-‏      padding: 0;
-‏      background-color: var(--background);
-‏      color: var(--on-surface);
-‏      font-family: var(--font-body);
-‏      font-size: var(--body-size);
-‏      line-height: 1.6;
-‏      -webkit-font-smoothing: antialiased;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-‏    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-‏    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-‏    .app-shell {
-‏      max-width: 1280px;
-‏      margin: 0 auto;
-‏      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
-‏      display: flex;
-‏      flex-direction: column;
-‏      gap: var(--space-lg);
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
     }
-‏    .app-shell * { min-width: 0; }
+    .app-shell * { min-width: 0; }
 
-‏    .masthead {
-‏      background: var(--blush-gradient);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-lg) var(--space-xl);
-‏      box-shadow: var(--shadow-card);
-‏      display: flex;
-‏      flex-direction: column;
-‏      gap: var(--space-md);
-‏      position: relative;
-‏      overflow: hidden;
+    .masthead {
+      background: var(--blush-gradient);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+      overflow: hidden;
     }
-‏    .masthead::before {
-‏      content: "";
-‏      position: absolute;
-‏      top: 0; right: 0; left: 0;
-‏      height: 4px;
-‏      background: var(--rose-gold-foil);
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--rose-gold-foil);
     }
-‏    .masthead-top {
-‏      display: flex;
-‏      flex-wrap: wrap;
-‏      align-items: center;
-‏      justify-content: space-between;
-‏      gap: var(--space-md);
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
     }
-‏    .brand-block { display: flex; flex-direction: column; gap: var(--space-xs); }
-‏    .brand-kicker {
-‏      font-size: var(--label-size);
-‏      font-weight: 600;
-‏      color: var(--primary);
-‏      display: inline-flex;
-‏      align-items: center;
-‏      gap: var(--space-xs);
+    .brand-block { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .brand-kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
     }
-‏    .brand-title {
-‏      font-family: var(--font-headline);
-‏      font-size: var(--display-size);
-‏      font-weight: 700;
-‏      line-height: 1.12;
-‏      margin: 0;
-‏      color: var(--on-surface);
-‏      display: flex;
-‏      flex-wrap: wrap;
-‏      align-items: baseline;
-‏      gap: var(--space-sm);
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
     }
-‏    .brand-latin { font-size: 0.95rem; font-weight: 400; color: var(--secondary); font-family: var(--font-headline); font-style: italic; }
-‏    .brand-subtitle { margin: 0; color: var(--on-surface-variant); font-size: 0.95rem; max-width: 62ch; }
-‏    .masthead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .brand-latin { font-size: 0.95rem; font-weight: 400; color: var(--secondary); font-family: var(--font-headline); font-style: italic; }
+    .brand-subtitle { margin: 0; color: var(--on-surface-variant); font-size: 0.95rem; max-width: 62ch; }
+    .masthead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
 
-‏    .drive-bar {
-‏      display: flex;
-‏      flex-wrap: wrap;
-‏      align-items: center;
-‏      justify-content: space-between;
-‏      gap: var(--space-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-sm) var(--space-md);
-‏      font-size: 0.85rem;
+    .drive-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.85rem;
     }
-‏    .drive-status {
-‏      display: inline-flex;
-‏      align-items: center;
-‏      gap: 6px;
-‏      color: var(--on-surface-variant);
+    .drive-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--on-surface-variant);
     }
-‏    .drive-dot {
-‏      width: 9px;
-‏      height: 9px;
-‏      border-radius: 50%;
-‏      background: var(--warning);
-‏      display: inline-block;
+    .drive-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warning);
+      display: inline-block;
     }
-‏    .drive-dot.is-online { background: var(--positive); }
+    .drive-dot.is-online { background: var(--positive); }
 
-‏    .kpi-ribbon {
-‏      display: grid;
-‏      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
-‏      gap: var(--space-md);
-‏      padding-top: var(--space-sm);
-‏      border-top: 1px solid var(--outline-variant);
+    .kpi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
     }
-‏    .kpi-tile {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-sm) var(--space-md);
-‏      display: flex;
-‏      align-items: center;
-‏      justify-content: space-between;
-‏      gap: var(--space-sm);
-‏      box-shadow: var(--shadow-soft);
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
     }
-‏    .kpi-label { font-size: var(--label-size); color: var(--on-surface-variant); display: block; }
-‏    .kpi-value { font-family: var(--font-headline); font-size: 1.45rem; font-weight: 700; color: var(--on-surface); line-height: 1.15; }
-‏    .kpi-icon-wrap {
-‏      width: 38px; height: 38px;
-‏      border-radius: var(--rounded-full);
-‏      background: var(--primary-container);
-‏      color: var(--on-primary-container);
-‏      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-
-‏    .studio-nav {
-‏      display: flex;
-‏      flex-wrap: wrap;
-‏      gap: var(--space-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-sm);
-‏      box-shadow: var(--shadow-soft);
-    }
-‏    .nav-tab {
-‏      flex: 1 1 auto;
-‏      min-height: 44px;
-‏      padding: var(--space-sm) var(--space-md);
-‏      border-radius: var(--rounded);
-‏      border: 1px solid transparent;
-‏      background: transparent;
-‏      color: var(--on-surface-variant);
-‏      font-weight: 500;
-‏      cursor: pointer;
-‏      display: inline-flex;
-‏      align-items: center;
-‏      justify-content: center;
-‏      gap: var(--space-sm);
-‏      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
-    }
-‏    .nav-tab:hover { background: var(--surface-container); color: var(--on-surface); }
-‏    .nav-tab.is-active { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-soft); }
-‏    .nav-badge {
-‏      font-size: 0.72rem;
-‏      padding: 0.1rem 0.48rem;
-‏      border-radius: var(--rounded-full);
-‏      background: var(--surface-container);
-‏      color: var(--on-surface);
-‏      font-weight: 600;
-    }
-‏    .nav-tab.is-active .nav-badge { background: var(--primary-container); color: var(--on-primary-container); }
-
-‏    .btn {
-‏      min-height: 44px;
-‏      padding: 0.55rem 1.15rem;
-‏      border-radius: var(--rounded-full);
-‏      border: 1px solid transparent;
-‏      font-weight: 500;
-‏      cursor: pointer;
-‏      display: inline-flex;
-‏      align-items: center;
-‏      justify-content: center;
-‏      gap: var(--space-sm);
-‏      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-‏    .btn:active { transform: scale(0.98); }
-‏    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-soft); }
-‏    .btn-primary:hover { background: var(--primary-hover); }
-‏    .btn-secondary { background: var(--surface-container-low); border-color: var(--outline); color: var(--on-surface); }
-‏    .btn-secondary:hover { background: var(--surface-container); }
-‏    .btn-soft { background: var(--primary-container); color: var(--on-primary-container); }
-‏    .btn-soft:hover { background: var(--surface-container-high); }
-‏    .btn-danger-soft { background: var(--error-bg); color: var(--error); }
-‏    .btn-danger-soft:hover { background: var(--surface-container-high); }
-‏    .btn-sm { min-height: 36px; padding: 0.35rem 0.85rem; font-size: 0.85rem; }
-
-‏    .status-toast {
-‏      position: fixed;
-‏      bottom: var(--space-lg);
-‏      left: var(--space-lg);
-‏      z-index: 40;
-‏      background: var(--on-surface);
-‏      color: var(--surface-container-low);
-‏      padding: 0.75rem 1.25rem;
-‏      border-radius: var(--rounded-full);
-‏      box-shadow: var(--shadow-hover);
-‏      display: flex;
-‏      align-items: center;
-‏      gap: var(--space-sm);
-‏      font-size: 0.9rem;
-‏      opacity: 0;
-‏      pointer-events: none;
-‏      transform: translateY(12px);
-‏      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-‏    .status-toast.is-visible { opacity: 1; transform: translateY(0); }
-
-‏    .view-panel { display: none; flex-direction: column; gap: var(--space-lg); animation: fadeSlideIn var(--dur-long) var(--ease-out); }
-‏    .view-panel.is-active { display: flex; }
-‏    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-‏    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }
-‏    .section-title { font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700; margin: 0; color: var(--on-surface); }
-‏    .section-desc { margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.92rem; }
-
-‏    .panel {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-lg);
-‏      box-shadow: var(--shadow-card);
-    }
-‏    .panel-blush {
-‏      background: var(--surface-blush);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-lg);
+    .kpi-label { font-size: var(--label-size); color: var(--on-surface-variant); display: block; }
+    .kpi-value { font-family: var(--font-headline); font-size: 1.45rem; font-weight: 700; color: var(--on-surface); line-height: 1.15; }
+    .kpi-icon-wrap {
+      width: 38px; height: 38px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-‏    .form-grid {
-‏      display: grid;
-‏      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-‏      gap: var(--space-md);
-‏      align-items: end;
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--shadow-soft);
     }
-‏    .field { display: flex; flex-direction: column; gap: var(--space-xs); }
-‏    .field-label { font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant); }
-‏    .input, .select {
-‏      min-height: 44px;
-‏      padding: 0.5rem 0.85rem;
-‏      border-radius: var(--rounded-sm);
-‏      border: 1px solid var(--outline);
-‏      background: var(--surface-container-low);
-‏      color: var(--on-surface);
-‏      width: 100%;
+    .nav-tab {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
     }
-‏    .input:focus, .select:focus { outline: none; box-shadow: 0 0 0 3px var(--primary-container); }
+    .nav-tab:hover { background: var(--surface-container); color: var(--on-surface); }
+    .nav-tab.is-active { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-soft); }
+    .nav-badge {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.48rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .nav-tab.is-active .nav-badge { background: var(--primary-container); color: var(--on-primary-container); }
 
-‏    .chip-strip { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-‏    .chip {
-‏      min-height: 38px;
-‏      padding: 0.35rem 0.95rem;
-‏      border-radius: var(--rounded-full);
-‏      border: 1px solid var(--outline-variant);
-‏      background: var(--surface-container-low);
-‏      color: var(--on-surface-variant);
-‏      cursor: pointer;
-‏      font-size: 0.88rem;
-‏      font-weight: 500;
-‏      display: inline-flex;
-‏      align-items: center;
-‏      gap: var(--space-xs);
+    .btn {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
-‏    .chip:hover { background: var(--surface-container); color: var(--on-surface); }
-‏    .chip.is-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-soft); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-container-low); border-color: var(--outline); color: var(--on-surface); }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-soft { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-soft:hover { background: var(--surface-container-high); }
+    .btn-danger-soft { background: var(--error-bg); color: var(--error); }
+    .btn-danger-soft:hover { background: var(--surface-container-high); }
+    .btn-sm { min-height: 36px; padding: 0.35rem 0.85rem; font-size: 0.85rem; }
 
-‏    .swatch-strip { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
-‏    .swatch-btn {
-‏      width: 34px; height: 34px;
-‏      border-radius: var(--rounded-full);
-‏      border: 2px solid var(--surface-container-low);
-‏      box-shadow: 0 0 0 1px var(--outline-variant);
-‏      cursor: pointer;
+    .status-toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: var(--space-lg);
+      z-index: 40;
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
     }
-‏    .swatch-btn.is-active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
+    .status-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-‏    .wardrobe-grid {
-‏      display: grid;
-‏      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-‏      gap: var(--space-lg);
-    }
-‏    .garment-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      overflow: hidden;
-‏      display: flex;
-‏      flex-direction: column;
-‏      box-shadow: var(--shadow-card);
-‏      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
-    }
-‏    .garment-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-‏    .garment-stage {
-‏      background: var(--blush-gradient);
-‏      aspect-ratio: 4 / 3.6;
-‏      padding: var(--space-md);
-‏      display: flex;
-‏      align-items: center;
-‏      justify-content: center;
-‏      position: relative;
-‏      border-bottom: 1px solid var(--outline-variant);
-    }
-‏    .garment-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--rounded-sm); }
-‏    .garment-stage svg { width: 82%; height: 82%; filter: drop-shadow(0 8px 14px rgba(102, 49, 43, 0.10)); }
-‏    .wear-pill {
-‏      position: absolute; top: var(--space-sm); left: var(--space-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-full);
-‏      padding: 0.2rem 0.65rem;
-‏      font-size: 0.75rem; font-weight: 600;
-‏      display: inline-flex; align-items: center; gap: 4px;
-    }
-‏    .color-pill-tag {
-‏      position: absolute; bottom: var(--space-sm); right: var(--space-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-full);
-‏      padding: 0.18rem 0.6rem;
-‏      font-size: 0.72rem; color: var(--on-surface-variant);
-‏      display: inline-flex; align-items: center; gap: 5px;
-    }
-‏    .color-dot { width: 11px; height: 11px; border-radius: var(--rounded-full); border: 1px solid var(--outline); display: inline-block; flex-shrink: 0; }
-‏    .garment-body { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); flex: 1; }
-‏    .garment-title { margin: 0; font-size: 1rem; font-weight: 600; }
-‏    .garment-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-‏    .meta-tag { font-size: 0.74rem; padding: 0.15rem 0.55rem; border-radius: var(--rounded-full); background: var(--surface-container); color: var(--on-surface-variant); font-weight: 500; }
-‏    .garment-actions { margin-top: auto; padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .view-panel { display: none; flex-direction: column; gap: var(--space-lg); animation: fadeSlideIn var(--dur-long) var(--ease-out); }
+    .view-panel.is-active { display: flex; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-‏    .add-drawer {
-‏      display: none;
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-lg);
-‏      box-shadow: var(--shadow-hover);
-    }
-‏    .add-drawer.is-open { display: block; }
-‏    .upload-zone {
-‏      border: 2px dashed var(--outline);
-‏      border-radius: var(--rounded);
-‏      background: var(--surface-blush);
-‏      padding: var(--space-md);
-‏      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);
-    }
-‏    .upload-preview-box {
-‏      width: 110px; height: 110px;
-‏      border-radius: var(--rounded-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
-‏    .upload-preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }
+    .section-title { font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700; margin: 0; color: var(--on-surface); }
+    .section-desc { margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.92rem; }
 
-‏    .builder-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
-‏    .flatlay-board {
-‏      background: var(--blush-gradient);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-lg);
-‏      display: grid;
-‏      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
-‏      gap: var(--space-md);
+    .panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
     }
-‏    .slot-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-sm);
-‏      display: flex; flex-direction: column; gap: var(--space-xs);
-‏      box-shadow: var(--shadow-soft);
-    }
-‏    .slot-card.is-selected { box-shadow: 0 0 0 2px var(--primary); }
-‏    .slot-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--primary); }
-‏    .slot-visual {
-‏      aspect-ratio: 1 / 1;
-‏      background: var(--background);
-‏      border-radius: var(--rounded-sm);
-‏      display: flex; align-items: center; justify-content: center;
-‏      padding: var(--space-sm); overflow: hidden;
-    }
-‏    .slot-visual svg { width: 82%; height: 82%; }
-‏    .slot-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
-‏    .slot-name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-‏    .slot-controls { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-‏    .icon-btn {
-‏      min-width: 34px; min-height: 34px;
-‏      border-radius: var(--rounded-full);
-‏      border: 1px solid var(--outline-variant);
-‏      background: var(--surface-container-low);
-‏      cursor: pointer;
-‏      display: inline-flex; align-items: center; justify-content: center;
-    }
-‏    .icon-btn:hover { background: var(--surface-container); }
-
-‏    .harmony-meter { background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
-‏    .harmony-bar-track { height: 10px; background: var(--surface-container-low); border-radius: var(--rounded-full); overflow: hidden; }
-‏    .harmony-bar-fill { height: 100%; background: var(--rose-gold-foil); border-radius: var(--rounded-full); transition: width var(--dur-long) var(--ease-out); }
-
-‏    .replacement-picker {
-‏      display: grid;
-‏      grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
-‏      gap: var(--space-sm);
-‏      max-height: 380px;
-‏      overflow-y: auto;
-‏      padding: var(--space-xs);
-    }
-‏    .mini-pick-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-sm);
-‏      padding: var(--space-xs);
-‏      cursor: pointer; text-align: center;
-‏      display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-‏    .mini-pick-card.is-picked { background: var(--primary-container); box-shadow: 0 0 0 2px var(--primary); }
-‏    .mini-pick-card svg, .mini-pick-card img { width: 58px; height: 58px; object-fit: contain; }
-‏    .mini-pick-label { font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
-
-‏    .occasions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: var(--space-md); }
-‏    .occasion-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-md);
-‏      cursor: pointer;
-‏      display: flex; flex-direction: column; gap: var(--space-xs);
-‏      text-align: right;
-    }
-‏    .occasion-card.is-active { background: var(--primary-container); border-color: var(--primary); }
-
-‏    .saved-outfits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); }
-‏    .outfit-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-md);
-‏      display: flex; flex-direction: column; gap: var(--space-md);
-‏      box-shadow: var(--shadow-card);
-    }
-‏    .outfit-collage {
-‏      display: grid;
-‏      grid-template-columns: repeat(3, minmax(0, 1fr));
-‏      gap: var(--space-xs);
-‏      background: var(--blush-gradient);
-‏      padding: var(--space-sm);
-‏      border-radius: var(--rounded);
-    }
-‏    .collage-cell {
-‏      aspect-ratio: 1 / 1;
-‏      background: var(--surface-container-low);
-‏      border-radius: var(--rounded-sm);
-‏      display: flex; align-items: center; justify-content: center; padding: 4px;
-    }
-‏    .collage-cell svg, .collage-cell img { max-width: 85%; max-height: 85%; object-fit: contain; }
-
-‏    .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); gap: var(--space-md); }
-‏    .day-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-md);
-‏      display: flex; flex-direction: column; gap: var(--space-sm);
-‏      box-shadow: var(--shadow-soft);
-    }
-‏    .day-title { font-family: var(--font-headline); font-size: 1.15rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: space-between; }
-
-‏    .stylist-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-lg); align-items: start; }
-‏    .palette-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); }
-‏    .color-guide-card {
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-‏      padding: var(--space-md);
-‏      cursor: pointer;
-‏      display: flex; flex-direction: column; gap: var(--space-sm);
-    }
-‏    .color-guide-card.is-active { box-shadow: 0 0 0 2px var(--primary); background: var(--surface-blush); }
-‏    .combo-swatches { display: flex; gap: 6px; align-items: center; }
-‏    .combo-pill { height: 22px; flex: 1; border-radius: var(--rounded-full); border: 1px solid var(--outline-variant); }
-
-‏    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-lg); }
-‏    .chart-box { position: relative; min-height: 270px; width: 100%; }
-‏    .rank-list { display: flex; flex-direction: column; gap: var(--space-sm); }
-‏    .rank-row {
-‏      display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
-‏      padding: var(--space-sm) var(--space-md);
-‏      background: var(--background);
-‏      border: 1px solid var(--outline-variant);
-‏      border-radius: var(--rounded);
-    }
-‏    .rank-thumb {
-‏      width: 48px; height: 48px;
-‏      border-radius: var(--rounded-sm);
-‏      background: var(--surface-container-low);
-‏      border: 1px solid var(--outline-variant);
-‏      display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
-    }
-‏    .rank-thumb svg, .rank-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-‏    .empty-state {
-‏      background: var(--surface-container-low);
-‏      border: 1px dashed var(--outline);
-‏      border-radius: var(--rounded-lg);
-‏      padding: var(--space-xl);
-‏      text-align: center;
-‏      display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);
-‏      color: var(--on-surface-variant);
+    .panel-blush {
+      background: var(--surface-blush);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
     }
 
-‏    @media (max-width: 900px) { .builder-layout, .stylist-grid { grid-template-columns: 1fr; } }
-‏    @media (max-width: 640px) {
-‏      .app-shell { padding: var(--space-sm); }
-‏      .masthead { padding: var(--space-md); }
-‏      .nav-tab { min-width: 46%; font-size: 0.85rem; }
-‏      .status-toast { left: var(--space-sm); right: var(--space-sm); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
     }
-‏  </style>
-‏  <link rel="icon" type="image/jpeg" href="icon.jpeg">
-‏  <link rel="apple-touch-icon" href="icon.jpeg">
-‏</head>
-‏<body>
-‏  <div class="app-shell">
-‏    <header class="masthead">
-‏      <div class="masthead-top">
-‏        <div class="brand-block">
-‏          <span class="brand-kicker"><i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i> استوديو التنسيق الشخصي للأزياء</span>
-‏          <h1 class="brand-title">خزانتي <span class="brand-latin" dir="ltr">My Wardrobe</span></h1>
-‏          <p class="brand-subtitle">خزانتكِ الرقمية الهادئة لتنظيم القطع، حفظ الصور، تنسيق الإطلالات والمزامنة مع Google Drive.</p>
-‏        </div>
-‏        <div class="masthead-actions">
-‏          <button type="button" class="btn btn-primary" id="btn-open-add" onclick="toggleAddDrawer()"><i data-lucide="plus" width="18" height="18" aria-hidden="true"></i> إضافة قطعة جديدة</button>
-‏          <button type="button" class="btn btn-secondary" onclick="exportWardrobeData()"><i data-lucide="download" width="17" height="17" aria-hidden="true"></i> تصدير CSV</button>
-‏          <button type="button" class="btn btn-secondary" onclick="exportJsonBackup()"><i data-lucide="file-json" width="17" height="17" aria-hidden="true"></i> نسخة احتياطية</button>
-‏          <button type="button" class="btn btn-secondary" id="btn-reset-wardrobe" onclick="handleResetWardrobe(this)"><i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i> استعادة الافتراضي</button>
-‏        </div>
-‏      </div>
+    .field { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .field-label { font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant); }
+    .input, .select {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .input:focus, .select:focus { outline: none; box-shadow: 0 0 0 3px var(--primary-container); }
 
-‏      <div class="drive-bar">
-‏        <div class="drive-status">
-‏          <span class="drive-dot" id="drive-dot"></span>
-‏          <span id="drive-status-text">الحفظ المحلي مفعّل — غير متصل بـ Google Drive بعد</span>
-‏        </div>
-‏        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-‏          <button type="button" class="btn btn-soft btn-sm" id="btn-drive-connect" onclick="connectGoogleDrive()">ربط Google Drive</button>
-‏          <button type="button" class="btn btn-secondary btn-sm" onclick="syncToGoogleDrive()">حفظ على Drive</button>
-‏          <button type="button" class="btn btn-secondary btn-sm" onclick="loadFromGoogleDrive()">استيراد من Drive</button>
-‏        </div>
-‏      </div>
+    .chip-strip { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .chip {
+      min-height: 38px;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chip:hover { background: var(--surface-container); color: var(--on-surface); }
+    .chip.is-active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
-‏      <div class="kpi-ribbon">
-‏        <div class="kpi-tile"><div><span class="kpi-label">إجمالي القطع</span><span class="kpi-value" id="kpi-total-items">0</span></div><span class="kpi-icon-wrap"><i data-lucide="shirt" width="18" height="18"></i></span></div>
-‏        <div class="kpi-tile"><div><span class="kpi-label">الإطلالات المحفوظة</span><span class="kpi-value" id="kpi-total-outfits">0</span></div><span class="kpi-icon-wrap"><i data-lucide="layers" width="18" height="18"></i></span></div>
-‏        <div class="kpi-tile"><div><span class="kpi-label">الأيام المجدولة</span><span class="kpi-value" id="kpi-planned-days">0 / 7</span></div><span class="kpi-icon-wrap"><i data-lucide="calendar-days" width="18" height="18"></i></span></div>
-‏        <div class="kpi-tile"><div><span class="kpi-label">القطعة الأكثر ارتداءً</span><span class="kpi-value" id="kpi-top-item" style="font-size: 1rem;">—</span></div><span class="kpi-icon-wrap"><i data-lucide="crown" width="18" height="18"></i></span></div>
-‏      </div>
-‏    </header>
+    .swatch-strip { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+    .swatch-btn {
+      width: 34px; height: 34px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--outline-variant);
+      cursor: pointer;
+    }
+    .swatch-btn.is-active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
 
-‏    <nav class="studio-nav" aria-label="أقسام التطبيق">
-‏      <button type="button" class="nav-tab is-active" data-view="wardrobe" onclick="switchView('wardrobe')"><i data-lucide="grid" width="17" height="17"></i> الخزانة الرقمية <span class="nav-badge" id="nav-count-wardrobe">0</span></button>
-‏      <button type="button" class="nav-tab" data-view="builder" onclick="switchView('builder')"><i data-lucide="wand-2" width="17" height="17"></i> منسّق الإطلالات</button>
-‏      <button type="button" class="nav-tab" data-view="planner" onclick="switchView('planner')"><i data-lucide="calendar-heart" width="17" height="17"></i> المناسبات والجدول <span class="nav-badge" id="nav-count-outfits">0</span></button>
-‏      <button type="button" class="nav-tab" data-view="assistant" onclick="switchView('assistant')"><i data-lucide="sparkles" width="17" height="17"></i> المساعد الذكي والألوان</button>
-‏      <button type="button" class="nav-tab" data-view="stats" onclick="switchView('stats')"><i data-lucide="bar-chart-3" width="17" height="17"></i> إحصائيات الخزانة</button>
-‏    </nav>
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .garment-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .garment-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .garment-stage {
+      background: var(--blush-gradient);
+      aspect-ratio: 4 / 3.6;
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .garment-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--rounded-sm); }
+    .garment-stage svg { width: 82%; height: 82%; filter: drop-shadow(0 8px 14px rgba(102, 49, 43, 0.10)); }
+    .wear-pill {
+      position: absolute; top: var(--space-sm); left: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.65rem;
+      font-size: 0.75rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .color-pill-tag {
+      position: absolute; bottom: var(--space-sm); right: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.18rem 0.6rem;
+      font-size: 0.72rem; color: var(--on-surface-variant);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .color-dot { width: 11px; height: 11px; border-radius: var(--rounded-full); border: 1px solid var(--outline); display: inline-block; flex-shrink: 0; }
+    .garment-body { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); flex: 1; }
+    .garment-title { margin: 0; font-size: 1rem; font-weight: 600; }
+    .garment-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-tag { font-size: 0.74rem; padding: 0.15rem 0.55rem; border-radius: var(--rounded-full); background: var(--surface-container); color: var(--on-surface-variant); font-weight: 500; }
+    .garment-actions { margin-top: auto; padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-‏    <section class="add-drawer" id="add-drawer" aria-label="إضافة قطعة جديدة">
-‏      <div class="section-head" style="margin-bottom: var(--space-md);">
-‏        <div>
-‏          <h2 class="section-title">إضافة قطعة جديدة إلى خزانتكِ</h2>
-‏          <p class="section-desc">ارفعي صورة مسطّحة للقطعة؛ يتم ضغطها وحفظها تلقائياً في خزانتكِ.</p>
-‏        </div>
-‏        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddDrawer(false)">إغلاق</button>
-‏      </div>
-‏      <div class="upload-zone" style="margin-bottom: var(--space-md);">
-‏        <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
-‏          <div class="upload-preview-box" id="upload-preview-box"></div>
-‏          <div class="field">
-‏            <label class="field-label" for="input-item-photo">رفع صورة القطعة</label>
-‏            <input class="input" type="file" id="input-item-photo" accept="image/*" onchange="handlePhotoUpload(this)">
-‏            <span style="font-size: 0.78rem; color: var(--on-surface-variant);" id="upload-status-note">تُضغط الصورة تلقائياً وتُحفظ محلياً (ومع Drive عند المزامنة).</span>
-‏          </div>
-‏        </div>
-‏      </div>
-‏      <div class="form-grid">
-‏        <div class="field"><label class="field-label" for="input-item-name">اسم القطعة</label><input class="input" type="text" id="input-item-name" placeholder="مثال: بلوزة حريرية بياقة ناعمة"></div>
-‏        <div class="field"><label class="field-label" for="input-item-category">الفئة</label><select class="select" id="input-item-category" onchange="refreshAddPreview()"><option value="tops">بلوزات وقمصان</option><option value="pants">بناطيل</option><option value="skirts">تنانير</option><option value="dresses">فساتين</option><option value="jackets">جاكيتات ومعاطف</option><option value="shoes">أحذية</option><option value="bags">حقائب</option><option value="hijabs">حجاب وشالات</option><option value="accessories">إكسسوارات</option></select></div>
-‏        <div class="field"><label class="field-label" for="input-item-color">اللون</label><select class="select" id="input-item-color" onchange="refreshAddPreview()"><option value="blush">وردي ناعم (بلاش)</option><option value="beige">بيج رملي</option><option value="cream">كريمي / عاجي</option><option value="white">أبيض نقي</option><option value="rosegold">روز غولد</option><option value="cocoa">بني شوكولاتة</option><option value="black">أسود كلاسيكي</option><option value="navy">كحلي هادئ</option><option value="sage">أخضر زيتوني ناعم</option></select></div>
-‏        <div class="field"><label class="field-label" for="input-item-season">الموسم</label><select class="select" id="input-item-season"><option value="all">جميع الفصول</option><option value="spring">الربيع</option><option value="summer">الصيف</option><option value="autumn">الخريف</option><option value="winter">الشتاء</option></select></div>
-‏        <div class="field"><label class="field-label" for="input-item-style">الأسلوب</label><select class="select" id="input-item-style"><option value="casual">كاجوال أنيق</option><option value="work">رسمي / عمل</option><option value="classic">كلاسيكي راقٍ</option><option value="evening">سهرات ومناسبات</option></select></div>
-‏        <div class="field"><button type="button" class="btn btn-primary" onclick="saveNewItem()"><i data-lucide="check" width="17" height="17"></i> حفظ القطعة</button></div>
-‏      </div>
-‏      <p id="add-form-error" style="color: var(--error); font-size: 0.85rem; margin: var(--space-sm) 0 0; min-height: 1.2em;"></p>
-‏    </section>
+    .add-drawer {
+      display: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-hover);
+    }
+    .add-drawer.is-open { display: block; }
+    .upload-zone {
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-blush);
+      padding: var(--space-md);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);
+    }
+    .upload-preview-box {
+      width: 110px; height: 110px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .upload-preview-box img { width: 100%; height: 100%; object-fit: contain; }
 
-‏    <main class="view-panel is-active" id="view-wardrobe">
-‏      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏        <div class="section-head">
-‏          <div>
-‏            <h2 class="section-title">القطع المحفوظة في خزانتكِ</h2>
-‏            <p class="section-desc">ابحثي باللون أو الفئة أو الموسم، وسجّلي مرات الارتداء أو أرسلي القطعة إلى منسّق الإطلالات.</p>
-‏          </div>
-‏          <button type="button" class="btn btn-soft btn-sm" onclick="clearWardrobeFilters()">إعادة ضبط الفلاتر</button>
-‏        </div>
-‏        <div class="chip-strip" id="category-filter-chips"></div>
-‏        <div class="form-grid">
-‏          <div class="field"><label class="field-label" for="filter-search">بحث بالاسم</label><input class="input" type="search" id="filter-search" placeholder="ابحثي عن بلوزة، فستان…" oninput="applyWardrobeFilters()"></div>
-‏          <div class="field"><label class="field-label" for="filter-season">الموسم</label><select class="select" id="filter-season" onchange="applyWardrobeFilters()"><option value="all">كل المواسم</option><option value="spring">الربيع</option><option value="summer">الصيف</option><option value="autumn">الخريف</option><option value="winter">الشتاء</option></select></div>
-‏          <div class="field"><label class="field-label" for="filter-style">الأسلوب</label><select class="select" id="filter-style" onchange="applyWardrobeFilters()"><option value="all">كل الأساليب</option><option value="casual">كاجوال أنيق</option><option value="work">رسمي / عمل</option><option value="classic">كلاسيكي راقٍ</option><option value="evening">سهرات ومناسبات</option></select></div>
-‏          <div class="field"><span class="field-label">تصفية باللون</span><div class="swatch-strip" id="color-filter-swatches"></div></div>
-‏        </div>
-‏      </div>
-‏      <div class="wardrobe-grid" id="wardrobe-grid"></div>
-‏    </main>
+    .builder-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+    .flatlay-board {
+      background: var(--blush-gradient);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .slot-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex; flex-direction: column; gap: var(--space-xs);
+      box-shadow: var(--shadow-soft);
+    }
+    .slot-card.is-selected { box-shadow: 0 0 0 2px var(--primary); }
+    .slot-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--primary); }
+    .slot-visual {
+      aspect-ratio: 1 / 1;
+      background: var(--background);
+      border-radius: var(--rounded-sm);
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--space-sm); overflow: hidden;
+    }
+    .slot-visual svg { width: 82%; height: 82%; }
+    .slot-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .slot-name { font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-controls { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .icon-btn {
+      min-width: 34px; min-height: 34px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: var(--surface-container); }
 
-‏    <section class="view-panel" id="view-builder">
-‏      <div class="section-head">
-‏        <div>
-‏          <h2 class="section-title">منسّق الإطلالات المسطّح (Flat-Lay Studio)</h2>
-‏          <p class="section-desc">بدّلي كل قطعة بشكل مستقل عبر الأسهم أو القائمة الجانبية.</p>
-‏        </div>
-‏        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
-‏          <button type="button" class="btn btn-secondary" onclick="randomizeBuilderOutfit()"><i data-lucide="shuffle" width="17" height="17"></i> تنسيق عشوائي</button>
-‏          <button type="button" class="btn btn-secondary" onclick="toggleBuilderDressMode()" id="btn-dress-mode">نمط الفستان الكامل</button>
-‏        </div>
-‏      </div>
-‏      <div class="builder-layout">
-‏        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏          <div class="flatlay-board" id="builder-slots-board"></div>
-‏          <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏            <div class="harmony-meter">
-‏              <div style="display: flex; justify-content: space-between; align-items: center;">
-‏                <strong>مؤشر تناغم الألوان</strong>
-‏                <span id="harmony-score-text" style="font-weight: 700; color: var(--primary);">92%</span>
-‏              </div>
-‏              <div class="harmony-bar-track"><div class="harmony-bar-fill" id="harmony-bar-fill" style="width: 92%;"></div></div>
-‏              <p id="harmony-tip-text" style="margin: 0; font-size: 0.86rem; color: var(--on-surface-variant);"></p>
-‏            </div>
-‏            <div class="form-grid">
-‏              <div class="field"><label class="field-label" for="input-outfit-name">اسم الإطلالة</label><input class="input" type="text" id="input-outfit-name" placeholder="مثال: إطلالة القهوة الصباحية"></div>
-‏              <div class="field"><label class="field-label" for="input-outfit-occasion">المناسبة</label><select class="select" id="input-outfit-occasion"><option value="casual">كاجوال يومي</option><option value="university">الجامعة</option><option value="work">العمل والاجتماعات</option><option value="shopping">التسوّق</option><option value="parties">الحفلات</option><option value="weddings">الأعراس</option></select></div>
-‏              <div class="field"><button type="button" class="btn btn-primary" onclick="saveCurrentOutfit()"><i data-lucide="bookmark-plus" width="17" height="17"></i> حفظ الإطلالة</button></div>
-‏            </div>
-‏            <p id="builder-message" style="margin: 0; font-size: 0.85rem; color: var(--positive); min-height: 1.2em;"></p>
-‏          </div>
-‏        </div>
-‏        <aside class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏          <div>
-‏            <span class="kpi-label">تبديل قطعة واحدة</span>
-‏            <h3 class="section-title" style="font-size: 1.2rem;" id="replacement-slot-title">اختاري خانة للتبديل</h3>
-‏            <p class="section-desc" id="replacement-slot-desc">اضغطي على أي خانة لاختيار بديل لها.</p>
-‏          </div>
-‏          <div class="replacement-picker" id="replacement-picker-grid"></div>
-‏        </aside>
-‏      </div>
-‏    </section>
+    .harmony-meter { background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+    .harmony-bar-track { height: 10px; background: var(--surface-container-low); border-radius: var(--rounded-full); overflow: hidden; }
+    .harmony-bar-fill { height: 100%; background: var(--rose-gold-foil); border-radius: var(--rounded-full); transition: width var(--dur-long) var(--ease-out); }
 
-‏    <section class="view-panel" id="view-planner">
-‏      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏        <div class="section-head">
-‏          <div>
-‏            <h2 class="section-title">مخطّط المناسبات</h2>
-‏            <p class="section-desc">اختاري المناسبة لعرض إطلالاتها أو اقتراح تنسيق فوري.</p>
-‏          </div>
-‏          <button type="button" class="btn btn-primary btn-sm" onclick="generateOutfitForSelectedOccasion()"><i data-lucide="wand-2" width="16" height="16"></i> اقتراح إطلالة</button>
-‏        </div>
-‏        <div class="occasions-grid" id="occasions-cards-grid"></div>
-‏      </div>
-‏      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏        <div class="section-head">
-‏          <div>
-‏            <h2 class="section-title" id="saved-outfits-heading">الإطلالات المحفوظة</h2>
-‏            <p class="section-desc">يمكنكِ جدولة أي إطلالة ليوم من الأسبوع.</p>
-‏          </div>
-‏          <button type="button" class="btn btn-soft btn-sm" onclick="selectOccasionFilter('all')">عرض كل الإطلالات</button>
-‏        </div>
-‏        <div class="saved-outfits-grid" id="saved-outfits-grid"></div>
-‏      </div>
-‏      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏        <div class="section-head">
-‏          <div>
-‏            <h2 class="section-title">جدول الإطلالات الأسبوعي</h2>
-‏            <p class="section-desc">خطّطي ملابسكِ من السبت إلى الجمعة.</p>
-‏          </div>
-‏          <button type="button" class="btn btn-secondary btn-sm" onclick="autoFillWeekCalendar()">تعبئة الأسبوع تلقائياً</button>
-‏        </div>
-‏        <div class="calendar-grid" id="weekly-calendar-grid"></div>
-‏      </div>
-‏    </section>
+    .replacement-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      max-height: 380px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+    }
+    .mini-pick-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs);
+      cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .mini-pick-card.is-picked { background: var(--primary-container); box-shadow: 0 0 0 2px var(--primary); }
+    .mini-pick-card svg, .mini-pick-card img { width: 58px; height: 58px; object-fit: contain; }
+    .mini-pick-label { font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
 
-‏    <section class="view-panel" id="view-assistant">
-‏      <div class="stylist-grid">
-‏        <div class="panel-blush" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏          <div>
-‏            <span class="brand-kicker">المستشارة الذكية</span>
-‏            <h2 class="section-title">ماذا أرتدي اليوم؟</h2>
-‏            <p class="section-desc">حدّدي وجهتكِ والطقس والمزاج اللوني.</p>
-‏          </div>
-‏          <div class="field"><label class="field-label" for="assist-occasion">المناسبة اليوم</label><select class="select" id="assist-occasion"><option value="work">العمل والاجتماعات</option><option value="university">الجامعة</option><option value="casual">خروج كاجوال / قهوة</option><option value="shopping">التسوّق</option><option value="parties">حفلة مسائية</option><option value="weddings">زفاف / مناسبة فاخرة</option></select></div>
-‏          <div class="field"><label class="field-label" for="assist-season">الطقس / الفصل</label><select class="select" id="assist-season"><option value="spring">ربيعي معتدل</option><option value="summer">صيفي دافئ</option><option value="autumn">خريفي لطيف</option><option value="winter">شتوي بارد</option></select></div>
-‏          <div class="field"><label class="field-label" for="assist-mood">المزاج اللوني</label><select class="select" id="assist-mood"><option value="soft">ناعم وأنثوي (وردي + عاجي + روز غولد)</option><option value="neutral">حيادي هادئ (بيج + كريمي + شوكولاتة)</option><option value="contrast">كلاسيكي متباين (أسود/كحلي + أبيض)</option><option value="surprise">فاجئيني بتنسيق مبتكر</option></select></div>
-‏          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
-‏            <button type="button" class="btn btn-primary" onclick="runSmartStylist()">اقترحي إطلالتي الآن</button>
-‏            <button type="button" class="btn btn-secondary" onclick="loadAssistantOutfitToBuilder()">تعديل في المنسّق</button>
-‏          </div>
-‏        </div>
-‏        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏          <div class="section-head">
-‏            <div>
-‏              <h3 class="section-title" style="font-size: 1.25rem;">الإطلالة المقترحة لكِ</h3>
-‏              <p class="section-desc" id="assist-reason-text">اضغطي «اقترحي إطلالتي الآن».</p>
-‏            </div>
-‏            <button type="button" class="btn btn-soft btn-sm" onclick="saveAssistantOutfit()">حفظ الإطلالة</button>
-‏          </div>
-‏          <div class="flatlay-board" id="assistant-result-board"></div>
-‏        </div>
-‏      </div>
-‏      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
-‏        <div>
-‏          <span class="brand-kicker">دليل الأناقة اللونية</span>
-‏          <h2 class="section-title">دليل تنسيق الألوان المتناغمة</h2>
-‏        </div>
-‏        <div class="palette-guide-grid" id="color-guide-grid"></div>
-‏        <div class="panel-blush" id="color-guide-detail" style="display: flex; flex-direction: column; gap: var(--space-sm);"></div>
-‏      </div>
-‏    </section>
+    .occasions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: var(--space-md); }
+    .occasion-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: var(--space-xs);
+      text-align: right;
+    }
+    .occasion-card.is-active { background: var(--primary-container); border-color: var(--primary); }
 
-‏    <section class="view-panel" id="view-stats">
-‏      <div class="section-head"><div><h2 class="section-title">إحصائيات وتحليلات خزانتكِ</h2></div></div>
-‏      <div class="stats-grid">
-‏        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem; margin-bottom: var(--space-md);">توزيع القطع حسب الفئة</h3><div class="chart-box"><canvas id="chart-categories"></canvas></div></div>
-‏        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem; margin-bottom: var(--space-md);">توزيع الألوان في الخزانة</h3><div class="chart-box"><canvas id="chart-colors"></canvas></div></div>
-‏      </div>
-‏      <div class="stats-grid">
-‏        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem;">القطع الأكثر ارتداءً</h3><div class="rank-list" id="most-worn-list"></div></div>
-‏        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem;">القطع الأقل ارتداءً</h3><div class="rank-list" id="least-worn-list"></div></div>
-‏      </div>
-‏    </section>
-‏  </div>
+    .saved-outfits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); }
+    .outfit-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex; flex-direction: column; gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .outfit-collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background: var(--blush-gradient);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .collage-cell {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      display: flex; align-items: center; justify-content: center; padding: 4px;
+    }
+    .collage-cell svg, .collage-cell img { max-width: 85%; max-height: 85%; object-fit: contain; }
 
-‏  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+    .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); gap: var(--space-md); }
+    .day-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex; flex-direction: column; gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+    }
+    .day-title { font-family: var(--font-headline); font-size: 1.15rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: space-between; }
 
-‏  <script>
-‏    const DRIVE_CONFIG = {
-‏      CLIENT_ID: '602343125500-kj81s3ap01c837fv0jqqmh4dcacqtv39.apps.googleusercontent.com',
-‏      SCOPE: 'https://www.googleapis.com/auth/drive.file',
-‏      FILE_NAME: 'khazanati-data.json'
+    .stylist-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-lg); align-items: start; }
+    .palette-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); }
+    .color-guide-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: var(--space-sm);
+    }
+    .color-guide-card.is-active { box-shadow: 0 0 0 2px var(--primary); background: var(--surface-blush); }
+    .combo-swatches { display: flex; gap: 6px; align-items: center; }
+    .combo-pill { height: 22px; flex: 1; border-radius: var(--rounded-full); border: 1px solid var(--outline-variant); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-lg); }
+    .chart-box { position: relative; min-height: 270px; width: 100%; }
+    .rank-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .rank-thumb {
+      width: 48px; height: 48px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+    }
+    .rank-thumb svg, .rank-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) { .builder-layout, .stylist-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .masthead { padding: var(--space-md); }
+      .nav-tab { min-width: 46%; font-size: 0.85rem; }
+      .status-toast { left: var(--space-sm); right: var(--space-sm); }
+    }
+  </style>
+  <link rel="icon" type="image/jpeg" href="icon.jpeg">
+<link rel="apple-touch-icon" href="icon.jpeg">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand-block">
+          <span class="brand-kicker"><i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i> استوديو التنسيق الشخصي للأزياء</span>
+          <h1 class="brand-title">خزانتي <span class="brand-latin" dir="ltr">My Wardrobe</span></h1>
+          <p class="brand-subtitle">خزانتكِ الرقمية الهادئة لتنظيم القطع، حفظ الصور، تنسيق الإطلالات والمزامنة مع Google Drive.</p>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-primary" id="btn-open-add" onclick="toggleAddDrawer()"><i data-lucide="plus" width="18" height="18" aria-hidden="true"></i> إضافة قطعة جديدة</button>
+          <button type="button" class="btn btn-secondary" onclick="exportWardrobeData()"><i data-lucide="download" width="17" height="17" aria-hidden="true"></i> تصدير CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportJsonBackup()"><i data-lucide="file-json" width="17" height="17" aria-hidden="true"></i> نسخة احتياطية</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-wardrobe" onclick="handleResetWardrobe(this)"><i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i> استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <!-- شريط ربط Google Drive -->
+      <div class="drive-bar">
+        <div class="drive-status">
+          <span class="drive-dot" id="drive-dot"></span>
+          <span id="drive-status-text">الحفظ المحلي مفعّل — غير متصل بـ Google Drive بعد</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-drive-connect" onclick="connectGoogleDrive()">ربط Google Drive</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="syncToGoogleDrive()">حفظ على Drive</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadFromGoogleDrive()">استيراد من Drive</button>
+        </div>
+      </div>
+
+      <div class="kpi-ribbon">
+        <div class="kpi-tile"><div><span class="kpi-label">إجمالي القطع</span><span class="kpi-value" id="kpi-total-items">0</span></div><span class="kpi-icon-wrap"><i data-lucide="shirt" width="18" height="18"></i></span></div>
+        <div class="kpi-tile"><div><span class="kpi-label">الإطلالات المحفوظة</span><span class="kpi-value" id="kpi-total-outfits">0</span></div><span class="kpi-icon-wrap"><i data-lucide="layers" width="18" height="18"></i></span></div>
+        <div class="kpi-tile"><div><span class="kpi-label">الأيام المجدولة</span><span class="kpi-value" id="kpi-planned-days">0 / 7</span></div><span class="kpi-icon-wrap"><i data-lucide="calendar-days" width="18" height="18"></i></span></div>
+        <div class="kpi-tile"><div><span class="kpi-label">القطعة الأكثر ارتداءً</span><span class="kpi-value" id="kpi-top-item" style="font-size: 1rem;">—</span></div><span class="kpi-icon-wrap"><i data-lucide="crown" width="18" height="18"></i></span></div>
+      </div>
+    </header>
+
+    <nav class="studio-nav" aria-label="أقسام التطبيق">
+      <button type="button" class="nav-tab is-active" data-view="wardrobe" onclick="switchView('wardrobe')"><i data-lucide="grid" width="17" height="17"></i> الخزانة الرقمية <span class="nav-badge" id="nav-count-wardrobe">0</span></button>
+      <button type="button" class="nav-tab" data-view="builder" onclick="switchView('builder')"><i data-lucide="wand-2" width="17" height="17"></i> منسّق الإطلالات</button>
+      <button type="button" class="nav-tab" data-view="planner" onclick="switchView('planner')"><i data-lucide="calendar-heart" width="17" height="17"></i> المناسبات والجدول <span class="nav-badge" id="nav-count-outfits">0</span></button>
+      <button type="button" class="nav-tab" data-view="assistant" onclick="switchView('assistant')"><i data-lucide="sparkles" width="17" height="17"></i> المساعد الذكي والألوان</button>
+      <button type="button" class="nav-tab" data-view="stats" onclick="switchView('stats')"><i data-lucide="bar-chart-3" width="17" height="17"></i> إحصائيات الخزانة</button>
+    </nav>
+
+    <section class="add-drawer" id="add-drawer" aria-label="إضافة قطعة جديدة">
+      <div class="section-head" style="margin-bottom: var(--space-md);">
+        <div>
+          <h2 class="section-title">إضافة قطعة جديدة إلى خزانتكِ</h2>
+          <p class="section-desc">ارفعي صورة مسطّحة للقطعة؛ يتم ضغطها وحفظها تلقائياً في خزانتكِ.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddDrawer(false)">إغلاق</button>
+      </div>
+      <div class="upload-zone" style="margin-bottom: var(--space-md);">
+        <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+          <div class="upload-preview-box" id="upload-preview-box"></div>
+          <div class="field">
+            <label class="field-label" for="input-item-photo">رفع صورة القطعة</label>
+            <input class="input" type="file" id="input-item-photo" accept="image/*" onchange="handlePhotoUpload(this)">
+            <span style="font-size: 0.78rem; color: var(--on-surface-variant);" id="upload-status-note">تُضغط الصورة تلقائياً وتُحفظ محلياً (ومع Drive عند المزامنة).</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label class="field-label" for="input-item-name">اسم القطعة</label><input class="input" type="text" id="input-item-name" placeholder="مثال: بلوزة حريرية بياقة ناعمة"></div>
+        <div class="field"><label class="field-label" for="input-item-category">الفئة</label><select class="select" id="input-item-category" onchange="refreshAddPreview()"><option value="tops">بلوزات وقمصان</option><option value="pants">بناطيل</option><option value="skirts">تنانير</option><option value="dresses">فساتين</option><option value="jackets">جاكيتات ومعاطف</option><option value="shoes">أحذية</option><option value="bags">حقائب</option><option value="hijabs">حجاب وشالات</option><option value="accessories">إكسسوارات</option></select></div>
+        <div class="field"><label class="field-label" for="input-item-color">اللون</label><select class="select" id="input-item-color" onchange="refreshAddPreview()"><option value="blush">وردي ناعم (بلاش)</option><option value="beige">بيج رملي</option><option value="cream">كريمي / عاجي</option><option value="white">أبيض نقي</option><option value="rosegold">روز غولد</option><option value="cocoa">بني شوكولاتة</option><option value="black">أسود كلاسيكي</option><option value="navy">كحلي هادئ</option><option value="sage">أخضر زيتوني ناعم</option></select></div>
+        <div class="field"><label class="field-label" for="input-item-season">الموسم</label><select class="select" id="input-item-season"><option value="all">جميع الفصول</option><option value="spring">الربيع</option><option value="summer">الصيف</option><option value="autumn">الخريف</option><option value="winter">الشتاء</option></select></div>
+        <div class="field"><label class="field-label" for="input-item-style">الأسلوب</label><select class="select" id="input-item-style"><option value="casual">كاجوال أنيق</option><option value="work">رسمي / عمل</option><option value="classic">كلاسيكي راقٍ</option><option value="evening">سهرات ومناسبات</option></select></div>
+        <div class="field"><button type="button" class="btn btn-primary" onclick="saveNewItem()"><i data-lucide="check" width="17" height="17"></i> حفظ القطعة</button></div>
+      </div>
+      <p id="add-form-error" style="color: var(--error); font-size: 0.85rem; margin: var(--space-sm) 0 0; min-height: 1.2em;"></p>
+    </section>
+
+    <main class="view-panel is-active" id="view-wardrobe">
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">القطع المحفوظة في خزانتكِ</h2>
+            <p class="section-desc">ابحثي باللون أو الفئة أو الموسم، وسجّلي مرات الارتداء أو أرسلي القطعة إلى منسّق الإطلالات.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="clearWardrobeFilters()">إعادة ضبط الفلاتر</button>
+        </div>
+        <div class="chip-strip" id="category-filter-chips"></div>
+        <div class="form-grid">
+          <div class="field"><label class="field-label" for="filter-search">بحث بالاسم</label><input class="input" type="search" id="filter-search" placeholder="ابحثي عن بلوزة، فستان…" oninput="applyWardrobeFilters()"></div>
+          <div class="field"><label class="field-label" for="filter-season">الموسم</label><select class="select" id="filter-season" onchange="applyWardrobeFilters()"><option value="all">كل المواسم</option><option value="spring">الربيع</option><option value="summer">الصيف</option><option value="autumn">الخريف</option><option value="winter">الشتاء</option></select></div>
+          <div class="field"><label class="field-label" for="filter-style">الأسلوب</label><select class="select" id="filter-style" onchange="applyWardrobeFilters()"><option value="all">كل الأساليب</option><option value="casual">كاجوال أنيق</option><option value="work">رسمي / عمل</option><option value="classic">كلاسيكي راقٍ</option><option value="evening">سهرات ومناسبات</option></select></div>
+          <div class="field"><span class="field-label">تصفية باللون</span><div class="swatch-strip" id="color-filter-swatches"></div></div>
+        </div>
+      </div>
+      <div class="wardrobe-grid" id="wardrobe-grid"></div>
+    </main>
+
+    <section class="view-panel" id="view-builder">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">منسّق الإطلالات المسطّح (Flat-Lay Studio)</h2>
+          <p class="section-desc">بدّلي كل قطعة بشكل مستقل عبر الأسهم أو القائمة الجانبية.</p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" onclick="randomizeBuilderOutfit()"><i data-lucide="shuffle" width="17" height="17"></i> تنسيق عشوائي</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleBuilderDressMode()" id="btn-dress-mode">نمط الفستان الكامل</button>
+        </div>
+      </div>
+      <div class="builder-layout">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="flatlay-board" id="builder-slots-board"></div>
+          <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="harmony-meter">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>مؤشر تناغم الألوان</strong>
+                <span id="harmony-score-text" style="font-weight: 700; color: var(--primary);">92%</span>
+              </div>
+              <div class="harmony-bar-track"><div class="harmony-bar-fill" id="harmony-bar-fill" style="width: 92%;"></div></div>
+              <p id="harmony-tip-text" style="margin: 0; font-size: 0.86rem; color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label class="field-label" for="input-outfit-name">اسم الإطلالة</label><input class="input" type="text" id="input-outfit-name" placeholder="مثال: إطلالة القهوة الصباحية"></div>
+              <div class="field"><label class="field-label" for="input-outfit-occasion">المناسبة</label><select class="select" id="input-outfit-occasion"><option value="casual">كاجوال يومي</option><option value="university">الجامعة</option><option value="work">العمل والاجتماعات</option><option value="shopping">التسوّق</option><option value="parties">الحفلات</option><option value="weddings">الأعراس</option></select></div>
+              <div class="field"><button type="button" class="btn btn-primary" onclick="saveCurrentOutfit()"><i data-lucide="bookmark-plus" width="17" height="17"></i> حفظ الإطلالة</button></div>
+            </div>
+            <p id="builder-message" style="margin: 0; font-size: 0.85rem; color: var(--positive); min-height: 1.2em;"></p>
+          </div>
+        </div>
+        <aside class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="kpi-label">تبديل قطعة واحدة</span>
+            <h3 class="section-title" style="font-size: 1.2rem;" id="replacement-slot-title">اختاري خانة للتبديل</h3>
+            <p class="section-desc" id="replacement-slot-desc">اضغطي على أي خانة لاختيار بديل لها.</p>
+          </div>
+          <div class="replacement-picker" id="replacement-picker-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-planner">
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">مخطّط المناسبات</h2>
+            <p class="section-desc">اختاري المناسبة لعرض إطلالاتها أو اقتراح تنسيق فوري.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="generateOutfitForSelectedOccasion()"><i data-lucide="wand-2" width="16" height="16"></i> اقتراح إطلالة</button>
+        </div>
+        <div class="occasions-grid" id="occasions-cards-grid"></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="saved-outfits-heading">الإطلالات المحفوظة</h2>
+            <p class="section-desc">يمكنكِ جدولة أي إطلالة ليوم من الأسبوع.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="selectOccasionFilter('all')">عرض كل الإطلالات</button>
+        </div>
+        <div class="saved-outfits-grid" id="saved-outfits-grid"></div>
+      </div>
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">جدول الإطلالات الأسبوعي</h2>
+            <p class="section-desc">خطّطي ملابسكِ من السبت إلى الجمعة.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="autoFillWeekCalendar()">تعبئة الأسبوع تلقائياً</button>
+        </div>
+        <div class="calendar-grid" id="weekly-calendar-grid"></div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-assistant">
+      <div class="stylist-grid">
+        <div class="panel-blush" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="brand-kicker">المستشارة الذكية</span>
+            <h2 class="section-title">ماذا أرتدي اليوم؟</h2>
+            <p class="section-desc">حدّدي وجهتكِ والطقس والمزاج اللوني.</p>
+          </div>
+          <div class="field"><label class="field-label" for="assist-occasion">المناسبة اليوم</label><select class="select" id="assist-occasion"><option value="work">العمل والاجتماعات</option><option value="university">الجامعة</option><option value="casual">خروج كاجوال / قهوة</option><option value="shopping">التسوّق</option><option value="parties">حفلة مسائية</option><option value="weddings">زفاف / مناسبة فاخرة</option></select></div>
+          <div class="field"><label class="field-label" for="assist-season">الطقس / الفصل</label><select class="select" id="assist-season"><option value="spring">ربيعي معتدل</option><option value="summer">صيفي دافئ</option><option value="autumn">خريفي لطيف</option><option value="winter">شتوي بارد</option></select></div>
+          <div class="field"><label class="field-label" for="assist-mood">المزاج اللوني</label><select class="select" id="assist-mood"><option value="soft">ناعم وأنثوي (وردي + عاجي + روز غولد)</option><option value="neutral">حيادي هادئ (بيج + كريمي + شوكولاتة)</option><option value="contrast">كلاسيكي متباين (أسود/كحلي + أبيض)</option><option value="surprise">فاجئيني بتنسيق مبتكر</option></select></div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" onclick="runSmartStylist()">اقترحي إطلالتي الآن</button>
+            <button type="button" class="btn btn-secondary" onclick="loadAssistantOutfitToBuilder()">تعديل في المنسّق</button>
+          </div>
+        </div>
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title" style="font-size: 1.25rem;">الإطلالة المقترحة لكِ</h3>
+              <p class="section-desc" id="assist-reason-text">اضغطي «اقترحي إطلالتي الآن».</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="saveAssistantOutfit()">حفظ الإطلالة</button>
+          </div>
+          <div class="flatlay-board" id="assistant-result-board"></div>
+        </div>
+      </div>
+      <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div>
+          <span class="brand-kicker">دليل الأناقة اللونية</span>
+          <h2 class="section-title">دليل تنسيق الألوان المتناغمة</h2>
+        </div>
+        <div class="palette-guide-grid" id="color-guide-grid"></div>
+        <div class="panel-blush" id="color-guide-detail" style="display: flex; flex-direction: column; gap: var(--space-sm);"></div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-stats">
+      <div class="section-head"><div><h2 class="section-title">إحصائيات وتحليلات خزانتكِ</h2></div></div>
+      <div class="stats-grid">
+        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem; margin-bottom: var(--space-md);">توزيع القطع حسب الفئة</h3><div class="chart-box"><canvas id="chart-categories"></canvas></div></div>
+        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem; margin-bottom: var(--space-md);">توزيع الألوان في الخزانة</h3><div class="chart-box"><canvas id="chart-colors"></canvas></div></div>
+      </div>
+      <div class="stats-grid">
+        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem;">القطع الأكثر ارتداءً</h3><div class="rank-list" id="most-worn-list"></div></div>
+        <div class="panel"><h3 class="section-title" style="font-size: 1.15rem;">القطع الأقل ارتداءً</h3><div class="rank-list" id="least-worn-list"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       إعدادات Google Drive — ضعي CLIENT_ID الخاص بكِ هنا فقط
+       ===================================================================== */
+    const DRIVE_CONFIG = {
+      CLIENT_ID: '602343125500-kj81s3ap01c837fv0jqqmh4dcacqtv39.apps.googleusercontent.com',
+      SCOPE: 'https://www.googleapis.com/auth/drive.file',
+      FILE_NAME: 'khazanati-data.json'
     };
 
-‏    const DRIVE_LAST_SYNC_KEY = 'khazanati_drive_last_sync';
-‏    let driveTokenClient = null;
-‏    let driveAccessToken = null;
-‏    let driveFileId = localStorage.getItem('khazanati_drive_file_id') || null;
+    let driveTokenClient = null;
+    let driveAccessToken = null;
+    let driveFileId = localStorage.getItem('khazanati_drive_file_id') || null;
 
-‏    const STORAGE_KEY = 'khazanati_state_v2';
-‏    const DB_NAME = 'KhazanatiPhotosDB';
-‏    const DB_STORE = 'photos';
-‏    const photoCache = {};
-‏    let pendingUploadDataUrl = null;
+    /* =====================================================================
+       التخزين المحلي للبيانات والصور (IndexedDB + localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'khazanati_state_v2';
+    const DB_NAME = 'KhazanatiPhotosDB';
+    const DB_STORE = 'photos';
+    const photoCache = {}; // { itemId: dataUrl }
+    let pendingUploadDataUrl = null;
 
-‏    function openPhotoDB() {
-‏      return new Promise((resolve, reject) => {
-‏        const req = indexedDB.open(DB_NAME, 1);
-‏        req.onupgradeneeded = () => {
-‏          if (!req.result.objectStoreNames.contains(DB_STORE)) {
-‏            req.result.createObjectStore(DB_STORE);
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(DB_STORE)) {
+            req.result.createObjectStore(DB_STORE);
           }
         };
-‏        req.onsuccess = () => resolve(req.result);
-‏        req.onerror = () => reject(req.error);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
     }
 
-‏    async function savePhotoToDB(id, dataUrl) {
-‏      photoCache[id] = dataUrl;
-‏      const db = await openPhotoDB();
-‏      return new Promise((resolve, reject) => {
-‏        const tx = db.transaction(DB_STORE, 'readwrite');
-‏        tx.objectStore(DB_STORE).put(dataUrl, id);
-‏        tx.oncomplete = () => resolve();
-‏        tx.onerror = () => reject(tx.error);
+    async function savePhotoToDB(id, dataUrl) {
+      photoCache[id] = dataUrl;
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(dataUrl, id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
       });
     }
 
-‏    async function deletePhotoFromDB(id) {
-‏      delete photoCache[id];
-‏      const db = await openPhotoDB();
-‏      return new Promise((resolve, reject) => {
-‏        const tx = db.transaction(DB_STORE, 'readwrite');
-‏        tx.objectStore(DB_STORE).delete(id);
-‏        tx.oncomplete = () => resolve();
-‏        tx.onerror = () => reject(tx.error);
+    async function deletePhotoFromDB(id) {
+      delete photoCache[id];
+      const db = await openPhotoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
       });
     }
 
-‏    async function loadAllPhotosFromDB() {
-‏      const db = await openPhotoDB();
-‏      return new Promise((resolve) => {
-‏        const tx = db.transaction(DB_STORE, 'readonly');
-‏        const store = tx.objectStore(DB_STORE);
-‏        const req = store.openCursor();
-‏        req.onsuccess = (e) => {
-‏          const cursor = e.target.result;
-‏          if (cursor) {
-‏            photoCache[cursor.key] = cursor.value;
-‏            cursor.continue();
-‏          } else {
-‏            resolve();
+    async function loadAllPhotosFromDB() {
+      const db = await openPhotoDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const store = tx.objectStore(DB_STORE);
+        const req = store.openCursor();
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            photoCache[cursor.key] = cursor.value;
+            cursor.continue();
+          } else {
+            resolve();
           }
         };
-‏        req.onerror = () => resolve();
+        req.onerror = () => resolve();
       });
     }
 
-‏    const CATEGORIES = {
-‏      all: { label: 'الكل', icon: 'layout-grid' },
-‏      tops: { label: 'بلوزات وقمصان', icon: 'shirt' },
-‏      pants: { label: 'بناطيل', icon: 'scissors' },
-‏      skirts: { label: 'تنانير', icon: 'sparkles' },
-‏      dresses: { label: 'فساتين', icon: 'heart' },
-‏      jackets: { label: 'جاكيتات ومعاطف', icon: 'cloud-sun' },
-‏      shoes: { label: 'أحذية', icon: 'footprints' },
-‏      bags: { label: 'حقائب', icon: 'shopping-bag' },
-‏      hijabs: { label: 'حجاب وشالات', icon: 'wind' },
-‏      accessories: { label: 'إكسسوارات', icon: 'watch' }
+    /* =====================================================================
+       الثوابت والبيانات الافتراضية
+       ===================================================================== */
+    const CATEGORIES = {
+      all: { label: 'الكل', icon: 'layout-grid' },
+      tops: { label: 'بلوزات وقمصان', icon: 'shirt' },
+      pants: { label: 'بناطيل', icon: 'scissors' },
+      skirts: { label: 'تنانير', icon: 'sparkles' },
+      dresses: { label: 'فساتين', icon: 'heart' },
+      jackets: { label: 'جاكيتات ومعاطف', icon: 'cloud-sun' },
+      shoes: { label: 'أحذية', icon: 'footprints' },
+      bags: { label: 'حقائب', icon: 'shopping-bag' },
+      hijabs: { label: 'حجاب وشالات', icon: 'wind' },
+      accessories: { label: 'إكسسوارات', icon: 'watch' }
     };
 
-‏    const COLORS = {
-‏      blush: { name: 'وردي ناعم (بلاش)', hex: '#eec7c8', shade: '#d8a6a8', pairs: ['cream', 'white', 'beige', 'rosegold', 'cocoa', 'navy'] },
-‏      beige: { name: 'بيج رملي', hex: '#decab2', shade: '#bfa588', pairs: ['white', 'cream', 'blush', 'cocoa', 'rosegold', 'black', 'sage'] },
-‏      cream: { name: 'كريمي / عاجي', hex: '#f7f0e4', shade: '#dfd3be', pairs: ['blush', 'beige', 'rosegold', 'cocoa', 'navy', 'sage', 'black'] },
-‏      white: { name: 'أبيض نقي', hex: '#fcfbfa', shade: '#e4dfd9', pairs: ['blush', 'beige', 'navy', 'black', 'sage', 'rosegold', 'cocoa'] },
-‏      rosegold: { name: 'روز غولد', hex: '#d9a196', shade: '#b57a6e', pairs: ['cream', 'white', 'blush', 'beige', 'black', 'cocoa'] },
-‏      cocoa: { name: 'بني شوكولاتة', hex: '#6b4c42', shade: '#4d342c', pairs: ['cream', 'beige', 'white', 'blush', 'rosegold'] },
-‏      black: { name: 'أسود كلاسيكي', hex: '#2a2626', shade: '#141212', pairs: ['white', 'cream', 'beige', 'blush', 'rosegold'] },
-‏      navy: { name: 'كحلي هادئ', hex: '#2f3e58', shade: '#1e2a3d', pairs: ['white', 'cream', 'blush', 'beige', 'rosegold'] },
-‏      sage: { name: 'أخضر زيتوني ناعم', hex: '#9eb09b', shade: '#788b75', pairs: ['cream', 'white', 'beige', 'cocoa', 'rosegold'] }
+    const COLORS = {
+      blush: { name: 'وردي ناعم (بلاش)', hex: '#eec7c8', shade: '#d8a6a8', pairs: ['cream', 'white', 'beige', 'rosegold', 'cocoa', 'navy'] },
+      beige: { name: 'بيج رملي', hex: '#decab2', shade: '#bfa588', pairs: ['white', 'cream', 'blush', 'cocoa', 'rosegold', 'black', 'sage'] },
+      cream: { name: 'كريمي / عاجي', hex: '#f7f0e4', shade: '#dfd3be', pairs: ['blush', 'beige', 'rosegold', 'cocoa', 'navy', 'sage', 'black'] },
+      white: { name: 'أبيض نقي', hex: '#fcfbfa', shade: '#e4dfd9', pairs: ['blush', 'beige', 'navy', 'black', 'sage', 'rosegold', 'cocoa'] },
+      rosegold: { name: 'روز غولد', hex: '#d9a196', shade: '#b57a6e', pairs: ['cream', 'white', 'blush', 'beige', 'black', 'cocoa'] },
+      cocoa: { name: 'بني شوكولاتة', hex: '#6b4c42', shade: '#4d342c', pairs: ['cream', 'beige', 'white', 'blush', 'rosegold'] },
+      black: { name: 'أسود كلاسيكي', hex: '#2a2626', shade: '#141212', pairs: ['white', 'cream', 'beige', 'blush', 'rosegold'] },
+      navy: { name: 'كحلي هادئ', hex: '#2f3e58', shade: '#1e2a3d', pairs: ['white', 'cream', 'blush', 'beige', 'rosegold'] },
+      sage: { name: 'أخضر زيتوني ناعم', hex: '#9eb09b', shade: '#788b75', pairs: ['cream', 'white', 'beige', 'cocoa', 'rosegold'] }
     };
 
-‏    const SEASONS = { all: 'جميع الفصول', spring: 'الربيع', summer: 'الصيف', autumn: 'الخريف', winter: 'الشتاء' };
-‏    const STYLES = { casual: 'كاجوال أنيق', work: 'رسمي / عمل', classic: 'كلاسيكي راقٍ', evening: 'سهرات ومناسبات' };
-‏    const OCCASIONS = {
-‏      university: { label: 'الجامعة', desc: 'راحة طوال اليوم وأناقة عملية', icon: 'graduation-cap', preferredStyles: ['casual', 'classic'] },
-‏      work: { label: 'العمل', desc: 'إطلالات مهنية متزنة ومصقولة', icon: 'briefcase', preferredStyles: ['work', 'classic'] },
-‏      shopping: { label: 'التسوّق', desc: 'خفة الحركة مع لمسة عصرية', icon: 'shopping-bag', preferredStyles: ['casual'] },
-‏      parties: { label: 'الحفلات', desc: 'تفاصيل حريرية ولمعة روز غولد', icon: 'sparkles', preferredStyles: ['evening', 'classic'] },
-‏      weddings: { label: 'الأعراس', desc: 'فخامة ناعمة وتناغم باهٍ', icon: 'gem', preferredStyles: ['evening'] },
-‏      casual: { label: 'كاجوال', desc: 'بساطة دافئة للقاءات اليومية', icon: 'coffee', preferredStyles: ['casual', 'classic'] }
+    const SEASONS = { all: 'جميع الفصول', spring: 'الربيع', summer: 'الصيف', autumn: 'الخريف', winter: 'الشتاء' };
+    const STYLES = { casual: 'كاجوال أنيق', work: 'رسمي / عمل', classic: 'كلاسيكي راقٍ', evening: 'سهرات ومناسبات' };
+    const OCCASIONS = {
+      university: { label: 'الجامعة', desc: 'راحة طوال اليوم وأناقة عملية', icon: 'graduation-cap', preferredStyles: ['casual', 'classic'] },
+      work: { label: 'العمل', desc: 'إطلالات مهنية متزنة ومصقولة', icon: 'briefcase', preferredStyles: ['work', 'classic'] },
+      shopping: { label: 'التسوّق', desc: 'خفة الحركة مع لمسة عصرية', icon: 'shopping-bag', preferredStyles: ['casual'] },
+      parties: { label: 'الحفلات', desc: 'تفاصيل حريرية ولمعة روز غولد', icon: 'sparkles', preferredStyles: ['evening', 'classic'] },
+      weddings: { label: 'الأعراس', desc: 'فخامة ناعمة وتناغم باهٍ', icon: 'gem', preferredStyles: ['evening'] },
+      casual: { label: 'كاجوال', desc: 'بساطة دافئة للقاءات اليومية', icon: 'coffee', preferredStyles: ['casual', 'classic'] }
     };
-‏    const WEEKDAYS = [
-‏      { id: 'sat', label: 'السبت' }, { id: 'sun', label: 'الأحد' }, { id: 'mon', label: 'الاثنين' },
-‏      { id: 'tue', label: 'الثلاثاء' }, { id: 'wed', label: 'الأربعاء' }, { id: 'thu', label: 'الخميس' }, { id: 'fri', label: 'الجمعة' }
+    const WEEKDAYS = [
+      { id: 'sat', label: 'السبت' }, { id: 'sun', label: 'الأحد' }, { id: 'mon', label: 'الاثنين' },
+      { id: 'tue', label: 'الثلاثاء' }, { id: 'wed', label: 'الأربعاء' }, { id: 'thu', label: 'الخميس' }, { id: 'fri', label: 'الجمعة' }
     ];
-‏    const COLOR_GUIDE_DATA = [
-‏      { id: 'blush', title: 'الوردي الناعم (بلاش بينك)', combos: ['blush', 'cream', 'rosegold', 'cocoa'], tip: 'يمتزج مع الكريمي والبيج لإطلالة صباحية حالمة، ومع البني الشوكولاتة في المساء.', occasions: 'مثالي لحفلات النهار واللقاءات الراقية.' },
-‏      { id: 'beige', title: 'البيج الرملي والجملي', combos: ['beige', 'white', 'rosegold', 'black'], tip: 'قاعدة خزانة الكبسولة المثالية؛ نسّقيه مع الأبيض وأضيفي روز غولد.', occasions: 'ممتاز للعمل والجامعة.' },
-‏      { id: 'cream', title: 'العاجي والكريمي الدافئ', combos: ['cream', 'sage', 'cocoa', 'blush'], tip: 'أكثر نعومة من الأبيض الناصع ويحتضن الزيتوني والوردي.', occasions: 'يناسب جميع الفصول.' },
-‏      { id: 'rosegold', title: 'الروز غولد المعدني الهادئ', combos: ['rosegold', 'blush', 'cream', 'navy'], tip: 'استخدميه في الحقائب والأحذية كخيط رابط أنيق.', occasions: 'أساسي في الأعراس والحفلات.' },
-‏      { id: 'cocoa', title: 'البني الشوكولاتة الفاخر', combos: ['cocoa', 'cream', 'beige', 'blush'], tip: 'بديل غني ودافئ للأسود؛ يتألق مع الوردي البلاش.', occasions: 'مثالي للخريف والشتاء.' },
-‏      { id: 'navy', title: 'الكحلي الملكي الهادئ', combos: ['navy', 'white', 'blush', 'rosegold'], tip: 'كسر حدّته بحجاب عاجي أو حقيبة بلاش يخلق توازناً مدهشاً.', occasions: 'العمل والجامعة.' }
+    const COLOR_GUIDE_DATA = [
+      { id: 'blush', title: 'الوردي الناعم (بلاش بينك)', combos: ['blush', 'cream', 'rosegold', 'cocoa'], tip: 'يمتزج مع الكريمي والبيج لإطلالة صباحية حالمة، ومع البني الشوكولاتة في المساء.', occasions: 'مثالي لحفلات النهار واللقاءات الراقية.' },
+      { id: 'beige', title: 'البيج الرملي والجملي', combos: ['beige', 'white', 'rosegold', 'black'], tip: 'قاعدة خزانة الكبسولة المثالية؛ نسّقيه مع الأبيض وأضيفي روز غولد.', occasions: 'ممتاز للعمل والجامعة.' },
+      { id: 'cream', title: 'العاجي والكريمي الدافئ', combos: ['cream', 'sage', 'cocoa', 'blush'], tip: 'أكثر نعومة من الأبيض الناصع ويحتضن الزيتوني والوردي.', occasions: 'يناسب جميع الفصول.' },
+      { id: 'rosegold', title: 'الروز غولد المعدني الهادئ', combos: ['rosegold', 'blush', 'cream', 'navy'], tip: 'استخدميه في الحقائب والأحذية كخيط رابط أنيق.', occasions: 'أساسي في الأعراس والحفلات.' },
+      { id: 'cocoa', title: 'البني الشوكولاتة الفاخر', combos: ['cocoa', 'cream', 'beige', 'blush'], tip: 'بديل غني ودافئ للأسود؛ يتألق مع الوردي البلاش.', occasions: 'مثالي للخريف والشتاء.' },
+      { id: 'navy', title: 'الكحلي الملكي الهادئ', combos: ['navy', 'white', 'blush', 'rosegold'], tip: 'كسر حدّته بحجاب عاجي أو حقيبة بلاش يخلق توازناً مدهشاً.', occasions: 'العمل والجامعة.' }
     ];
 
-‏    function getDefaultWardrobe() {
-‏      return [
-‏        { id: 'item-1', name: 'بلوزة حريرية بأكمام منفوخة', category: 'tops', color: 'blush', season: 'spring', style: 'classic', wears: 9, variant: 1 },
-‏        { id: 'item-2', name: 'قميص قطني واسع ناعم', category: 'tops', color: 'white', season: 'all', style: 'casual', wears: 12, variant: 2 },
-‏        { id: 'item-3', name: 'كنزة كشمير ناعمة', category: 'tops', color: 'cream', season: 'winter', style: 'casual', wears: 6, variant: 3 },
-‏        { id: 'item-4', name: 'بنطال قماشي واسع بخصر عالٍ', category: 'pants', color: 'beige', season: 'all', style: 'work', wears: 14, variant: 1 },
-‏        { id: 'item-5', name: 'بنطال مستقيم بقصة مريحة', category: 'pants', color: 'cream', season: 'spring', style: 'casual', wears: 11, variant: 2 },
-‏        { id: 'item-6', name: 'تنورة ميدي بليسيه ناعمة', category: 'skirts', color: 'blush', season: 'spring', style: 'evening', wears: 5, variant: 1 },
-‏        { id: 'item-7', name: 'تنورة ساتان انسيابية طويلة', category: 'skirts', color: 'beige', season: 'all', style: 'classic', wears: 7, variant: 2 },
-‏        { id: 'item-8', name: 'فستان سهرة ميدي بحزام خصر', category: 'dresses', color: 'rosegold', season: 'summer', style: 'evening', wears: 3, variant: 1 },
-‏        { id: 'item-9', name: 'فستان كتان صيفي طويل', category: 'dresses', color: 'cream', season: 'summer', style: 'casual', wears: 8, variant: 2 },
-‏        { id: 'item-10', name: 'بليزر مفصّل بأزرار روز غولد', category: 'jackets', color: 'beige', season: 'autumn', style: 'work', wears: 10, variant: 1 },
-‏        { id: 'item-11', name: 'معطف ترنش كلاسيكي طويل', category: 'jackets', color: 'cocoa', season: 'winter', style: 'classic', wears: 4, variant: 2 },
-‏        { id: 'item-12', name: 'حذاء كعب منخفض بسير خلفي', category: 'shoes', color: 'cream', season: 'all', style: 'work', wears: 9, variant: 1 },
-‏        { id: 'item-13', name: 'لوفر جلدي ناعم بإبزيم معدني', category: 'shoes', color: 'beige', season: 'autumn', style: 'casual', wears: 13, variant: 2 },
-‏        { id: 'item-14', name: 'صندل سهرة بلمعة روز غولد', category: 'shoes', color: 'rosegold', season: 'summer', style: 'evening', wears: 2, variant: 3 },
-‏        { id: 'item-15', name: 'حقيبة مبطنة بسلسلة روز غولد', category: 'bags', color: 'blush', season: 'all', style: 'evening', wears: 8, variant: 1 },
-‏        { id: 'item-16', name: 'حقيبة عمل جلدية متوسطة', category: 'bags', color: 'cocoa', season: 'all', style: 'work', wears: 15, variant: 2 },
-‏        { id: 'item-17', name: 'شيلة شيفون حريري ناعم', category: 'hijabs', color: 'cream', season: 'all', style: 'classic', wears: 16, variant: 1 },
-‏        { id: 'item-18', name: 'طرحة مودال يومية خفيفة', category: 'hijabs', color: 'blush', season: 'spring', style: 'casual', wears: 7, variant: 2 },
-‏        { id: 'item-19', name: 'ساعة روز غولد بمينا لؤلؤية', category: 'accessories', color: 'rosegold', season: 'all', style: 'classic', wears: 18, variant: 1 },
-‏        { id: 'item-20', name: 'نظارة شمسية بإطار عاجي', category: 'accessories', color: 'cream', season: 'summer', style: 'casual', wears: 1, variant: 2 }
+    function getDefaultWardrobe() {
+      return [
+        { id: 'item-1', name: 'بلوزة حريرية بأكمام منفوخة', category: 'tops', color: 'blush', season: 'spring', style: 'classic', wears: 9, variant: 1 },
+        { id: 'item-2', name: 'قميص قطني واسع ناعم', category: 'tops', color: 'white', season: 'all', style: 'casual', wears: 12, variant: 2 },
+        { id: 'item-3', name: 'كنزة كشمير ناعمة', category: 'tops', color: 'cream', season: 'winter', style: 'casual', wears: 6, variant: 3 },
+        { id: 'item-4', name: 'بنطال قماشي واسع بخصر عالٍ', category: 'pants', color: 'beige', season: 'all', style: 'work', wears: 14, variant: 1 },
+        { id: 'item-5', name: 'بنطال مستقيم بقصة مريحة', category: 'pants', color: 'cream', season: 'spring', style: 'casual', wears: 11, variant: 2 },
+        { id: 'item-6', name: 'تنورة ميدي بليسيه ناعمة', category: 'skirts', color: 'blush', season: 'spring', style: 'evening', wears: 5, variant: 1 },
+        { id: 'item-7', name: 'تنورة ساتان انسيابية طويلة', category: 'skirts', color: 'beige', season: 'all', style: 'classic', wears: 7, variant: 2 },
+        { id: 'item-8', name: 'فستان سهرة ميدي بحزام خصر', category: 'dresses', color: 'rosegold', season: 'summer', style: 'evening', wears: 3, variant: 1 },
+        { id: 'item-9', name: 'فستان كتان صيفي طويل', category: 'dresses', color: 'cream', season: 'summer', style: 'casual', wears: 8, variant: 2 },
+        { id: 'item-10', name: 'بليزر مفصّل بأزرار روز غولد', category: 'jackets', color: 'beige', season: 'autumn', style: 'work', wears: 10, variant: 1 },
+        { id: 'item-11', name: 'معطف ترنش كلاسيكي طويل', category: 'jackets', color: 'cocoa', season: 'winter', style: 'classic', wears: 4, variant: 2 },
+        { id: 'item-12', name: 'حذاء كعب منخفض بسير خلفي', category: 'shoes', color: 'cream', season: 'all', style: 'work', wears: 9, variant: 1 },
+        { id: 'item-13', name: 'لوفر جلدي ناعم بإبزيم معدني', category: 'shoes', color: 'beige', season: 'autumn', style: 'casual', wears: 13, variant: 2 },
+        { id: 'item-14', name: 'صندل سهرة بلمعة روز غولد', category: 'shoes', color: 'rosegold', season: 'summer', style: 'evening', wears: 2, variant: 3 },
+        { id: 'item-15', name: 'حقيبة مبطنة بسلسلة روز غولد', category: 'bags', color: 'blush', season: 'all', style: 'evening', wears: 8, variant: 1 },
+        { id: 'item-16', name: 'حقيبة عمل جلدية متوسطة', category: 'bags', color: 'cocoa', season: 'all', style: 'work', wears: 15, variant: 2 },
+        { id: 'item-17', name: 'شيلة شيفون حريري ناعم', category: 'hijabs', color: 'cream', season: 'all', style: 'classic', wears: 16, variant: 1 },
+        { id: 'item-18', name: 'طرحة مودال يومية خفيفة', category: 'hijabs', color: 'blush', season: 'spring', style: 'casual', wears: 7, variant: 2 },
+        { id: 'item-19', name: 'ساعة روز غولد بمينا لؤلؤية', category: 'accessories', color: 'rosegold', season: 'all', style: 'classic', wears: 18, variant: 1 },
+        { id: 'item-20', name: 'نظارة شمسية بإطار عاجي', category: 'accessories', color: 'cream', season: 'summer', style: 'casual', wears: 1, variant: 2 }
       ];
     }
-‏    function getDefaultOutfits() {
-‏      return [
-‏        { id: 'outfit-1', name: 'إطلالة العمل الراقية', occasion: 'work', slots: { top: 'item-1', bottom: 'item-4', jacket: 'item-10', hijab: 'item-17', bag: 'item-16', shoes: 'item-12', accessories: 'item-19' } },
-‏        { id: 'outfit-2', name: 'سهرة الروز غولد الناعمة', occasion: 'parties', slots: { dress: 'item-8', jacket: null, hijab: 'item-17', bag: 'item-15', shoes: 'item-14', accessories: 'item-19' } },
-‏        { id: 'outfit-3', name: 'صباح الجامعة المريح', occasion: 'university', slots: { top: 'item-2', bottom: 'item-5', jacket: null, hijab: 'item-18', bag: 'item-16', shoes: 'item-13', accessories: 'item-20' } }
+    function getDefaultOutfits() {
+      return [
+        { id: 'outfit-1', name: 'إطلالة العمل الراقية', occasion: 'work', slots: { top: 'item-1', bottom: 'item-4', jacket: 'item-10', hijab: 'item-17', bag: 'item-16', shoes: 'item-12', accessories: 'item-19' } },
+        { id: 'outfit-2', name: 'سهرة الروز غولد الناعمة', occasion: 'parties', slots: { dress: 'item-8', jacket: null, hijab: 'item-17', bag: 'item-15', shoes: 'item-14', accessories: 'item-19' } },
+        { id: 'outfit-3', name: 'صباح الجامعة المريح', occasion: 'university', slots: { top: 'item-2', bottom: 'item-5', jacket: null, hijab: 'item-18', bag: 'item-16', shoes: 'item-13', accessories: 'item-20' } }
       ];
     }
-‏    function getDefaultCalendar() {
-‏      return {
-‏        sat: { outfitId: 'outfit-3', note: 'محاضرات الصباح' },
-‏        sun: { outfitId: 'outfit-1', note: 'اجتماع الفريق' },
-‏        mon: { outfitId: null, note: '' },
-‏        tue: { outfitId: 'outfit-1', note: 'عرض تقديمي' },
-‏        wed: { outfitId: null, note: '' },
-‏        thu: { outfitId: 'outfit-2', note: 'عشاء عائلي' },
-‏        fri: { outfitId: null, note: '' }
+    function getDefaultCalendar() {
+      return {
+        sat: { outfitId: 'outfit-3', note: 'محاضرات الصباح' },
+        sun: { outfitId: 'outfit-1', note: 'اجتماع الفريق' },
+        mon: { outfitId: null, note: '' },
+        tue: { outfitId: 'outfit-1', note: 'عرض تقديمي' },
+        wed: { outfitId: null, note: '' },
+        thu: { outfitId: 'outfit-2', note: 'عشاء عائلي' },
+        fri: { outfitId: null, note: '' }
       };
     }
 
-‏    let appState = { items: getDefaultWardrobe(), outfits: getDefaultOutfits(), calendar: getDefaultCalendar() };
-‏    let activeView = 'wardrobe';
-‏    let filters = { category: 'all', search: '', season: 'all', style: 'all', color: 'all' };
-‏    let builderMode = 'separates';
-‏    let builderSlots = { top: 'item-1', bottom: 'item-4', dress: 'item-8', jacket: 'item-10', hijab: 'item-17', bag: 'item-15', shoes: 'item-12', accessories: 'item-19' };
-‏    let activeBuilderSlot = 'top';
-‏    let selectedOccasionFilter = 'all';
-‏    let selectedColorGuideId = 'blush';
-‏    let assistantLastSlots = null;
-‏    let categoryChartInstance = null;
-‏    let colorChartInstance = null;
-‏    let toastTimer = null;
+    let appState = { items: getDefaultWardrobe(), outfits: getDefaultOutfits(), calendar: getDefaultCalendar() };
+    let activeView = 'wardrobe';
+    let filters = { category: 'all', search: '', season: 'all', style: 'all', color: 'all' };
+    let builderMode = 'separates';
+    let builderSlots = { top: 'item-1', bottom: 'item-4', dress: 'item-8', jacket: 'item-10', hijab: 'item-17', bag: 'item-15', shoes: 'item-12', accessories: 'item-19' };
+    let activeBuilderSlot = 'top';
+    let selectedOccasionFilter = 'all';
+    let selectedColorGuideId = 'blush';
+    let assistantLastSlots = null;
+    let categoryChartInstance = null;
+    let colorChartInstance = null;
+    let toastTimer = null;
 
-‏    function escapeHtml(str) {
-‏      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-‏    function showToast(msg) {
-‏      const t = document.getElementById('status-toast');
-‏      if (!t) return;
-‏      t.textContent = msg;
-‏      t.classList.add('is-visible');
-‏      clearTimeout(toastTimer);
-‏      toastTimer = setTimeout(() => t.classList.remove('is-visible'), 2800);
+    function showToast(msg) {
+      const t = document.getElementById('status-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('is-visible'), 2800);
     }
 
-‏    function refreshLucideIcons() {
-‏      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
 
-‏    function persistState() {
-‏      try {
-‏        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-‏      } catch (e) {
-‏        console.warn('LocalStorage error:', e);
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('LocalStorage error:', e);
       }
     }
 
-‏    function restoreState() {
-‏      try {
-‏        const raw = localStorage.getItem(STORAGE_KEY);
-‏        if (raw) {
-‏          const parsed = JSON.parse(raw);
-‏          if (parsed && Array.isArray(parsed.items)) {
-‏            appState = {
-‏              items: parsed.items,
-‏              outfits: Array.isArray(parsed.outfits) ? parsed.outfits : getDefaultOutfits(),
-‏              calendar: parsed.calendar && typeof parsed.calendar === 'object' ? parsed.calendar : getDefaultCalendar()
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            appState = {
+              items: parsed.items,
+              outfits: Array.isArray(parsed.outfits) ? parsed.outfits : getDefaultOutfits(),
+              calendar: parsed.calendar && typeof parsed.calendar === 'object' ? parsed.calendar : getDefaultCalendar()
             };
           }
         }
-‏      } catch (e) {
-‏        console.warn('Restore error:', e);
+      } catch (e) {
+        console.warn('Restore error:', e);
       }
     }
 
-‏    function formatSyncTime(iso) {
-‏      if (!iso) return '';
-‏      try {
-‏        return new Date(iso).toLocaleString('ar-JO', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
-‏      } catch {
-‏        return '';
-      }
+    /* =====================================================================
+       Google Drive API (مزامنة JSON + الصور المضغوطة)
+       ===================================================================== */
+    function updateDriveUI(connected, text) {
+      const dot = document.getElementById('drive-dot');
+      const statusText = document.getElementById('drive-status-text');
+      const btn = document.getElementById('btn-drive-connect');
+      if (dot) dot.classList.toggle('is-online', connected);
+      if (statusText) statusText.textContent = text;
+      if (btn) btn.textContent = connected ? 'متصل بـ Drive' : 'ربط Google Drive';
     }
 
-‏    function updateDriveUI(connected, text) {
-‏      const dot = document.getElementById('drive-dot');
-‏      const statusText = document.getElementById('drive-status-text');
-‏      const btn = document.getElementById('btn-drive-connect');
-‏      const lastSync = formatSyncTime(localStorage.getItem(DRIVE_LAST_SYNC_KEY));
-‏      if (dot) dot.classList.toggle('is-online', connected);
-‏      if (statusText) {
-‏        statusText.textContent = lastSync ? `${text} • آخر مزامنة: ${lastSync}` : text;
+    function connectGoogleDrive() {
+      if (!DRIVE_CONFIG.CLIENT_ID || DRIVE_CONFIG.CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+        showToast('أضيفي CLIENT_ID داخل DRIVE_CONFIG أولاً');
+        return;
       }
-‏      if (btn) btn.textContent = connected ? 'متصل بـ Drive' : 'ربط Google Drive';
-    }
-
-‏    function connectGoogleDrive() {
-‏      if (!DRIVE_CONFIG.CLIENT_ID || DRIVE_CONFIG.CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
-‏        showToast('أضيفي CLIENT_ID داخل DRIVE_CONFIG أولاً');
-‏        return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        showToast('تأكدي من الاتصال بالإنترنت لتحميل خدمة Google');
+        return;
       }
-‏      if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-‏        showToast('تأكدي من الاتصال بالإنترنت لتحميل خدمة Google');
-‏        return;
-      }
-‏      if (!driveTokenClient) {
-‏        driveTokenClient = window.google.accounts.oauth2.initTokenClient({
-‏          client_id: DRIVE_CONFIG.CLIENT_ID,
-‏          scope: DRIVE_CONFIG.SCOPE,
-‏          callback: (resp) => {
-‏            if (resp.error) {
-‏              showToast('فشل تسجيل الدخول لـ Google Drive');
-‏              return;
+      if (!driveTokenClient) {
+        driveTokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: DRIVE_CONFIG.CLIENT_ID,
+          scope: DRIVE_CONFIG.SCOPE,
+          callback: (resp) => {
+            if (resp.error) {
+              showToast('فشل تسجيل الدخول لـ Google Drive');
+              return;
             }
-‏            driveAccessToken = resp.access_token;
-‏            updateDriveUI(true, 'متصل بـ Google Drive — جاهز للمزامنة');
-‏            showToast('تم الربط بـ Google Drive بنجاح');
+            driveAccessToken = resp.access_token;
+            updateDriveUI(true, 'متصل بـ Google Drive — جاهز للمزامنة');
+            showToast('تم الربط بـ Google Drive بنجاح');
           }
         });
       }
-‏      driveTokenClient.requestAccessToken({ prompt: '' });
+      driveTokenClient.requestAccessToken({ prompt: 'consent' });
     }
 
-‏    async function findDriveFileId() {
-‏      if (driveFileId) return driveFileId;
-‏      const q = encodeURIComponent(`name='${DRIVE_CONFIG.FILE_NAME}' and trashed=false`);
-‏      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
-‏        headers: { Authorization: `Bearer ${driveAccessToken}` }
+    async function findDriveFileId() {
+      if (driveFileId) return driveFileId;
+      const q = encodeURIComponent(`name='${DRIVE_CONFIG.FILE_NAME}' and trashed=false`);
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+        headers: { Authorization: `Bearer ${driveAccessToken}` }
       });
-‏      const data = await res.json();
-‏      if (data.files && data.files.length > 0) {
-‏        driveFileId = data.files[0].id;
-‏        localStorage.setItem('khazanati_drive_file_id', driveFileId);
-‏        return driveFileId;
+      const data = await res.json();
+      if (data.files && data.files.length > 0) {
+        driveFileId = data.files[0].id;
+        localStorage.setItem('khazanati_drive_file_id', driveFileId);
+        return driveFileId;
       }
-‏      return null;
+      return null;
     }
 
-‏    async function syncToGoogleDrive() {
-‏      if (!driveAccessToken) {
-‏        showToast('اضغطي للموافقة السريعة على Drive ثم أعيدي الحفظ');
-‏        connectGoogleDrive();
-‏        return;
+    async function syncToGoogleDrive() {
+      if (!driveAccessToken) {
+        connectGoogleDrive();
+        return;
       }
-‏      try {
-‏        updateDriveUI(true, 'جارٍ الرفع إلى Google Drive...');
-‏        const payload = JSON.stringify({ appState, photos: photoCache });
-‏        const existingId = await findDriveFileId();
-‏        const metadata = { name: DRIVE_CONFIG.FILE_NAME, mimeType: 'application/json' };
-‏        const form = new FormData();
-‏        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-‏        form.append('file', new Blob([payload], { type: 'application/json' }));
+      try {
+        updateDriveUI(true, 'جارٍ الرفع إلى Google Drive...');
+        const payload = JSON.stringify({ appState, photos: photoCache });
+        const existingId = await findDriveFileId();
+        const metadata = { name: DRIVE_CONFIG.FILE_NAME, mimeType: 'application/json' };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', new Blob([payload], { type: 'application/json' }));
 
-‏        const url = existingId
-‏          ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
-‏          : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-‏        const method = existingId ? 'PATCH' : 'POST';
+        const url = existingId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
+          : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+        const method = existingId ? 'PATCH' : 'POST';
 
-‏        const res = await fetch(url, {
-‏          method,
-‏          headers: { Authorization: `Bearer ${driveAccessToken}` },
-‏          body: form
+        const res = await fetch(url, {
+          method,
+          headers: { Authorization: `Bearer ${driveAccessToken}` },
+          body: form
         });
-‏        if (!res.ok) throw new Error('Drive upload failed');
-‏        const result = await res.json();
-‏        driveFileId = result.id;
-‏        localStorage.setItem('khazanati_drive_file_id', driveFileId);
-‏        localStorage.setItem(DRIVE_LAST_SYNC_KEY, new Date().toISOString());
-‏        updateDriveUI(true, 'تمت المزامنة مع Google Drive بنجاح');
-‏        showToast('تم حفظ بياناتك وصورك في Google Drive');
-‏      } catch (err) {
-‏        console.error(err);
-‏        updateDriveUI(false, 'انتهت صلاحية الجلسة — اضغطي ربط Google Drive');
-‏        showToast('تعذّر الحفظ على Drive');
+        if (!res.ok) throw new Error('Drive upload failed');
+        const result = await res.json();
+        driveFileId = result.id;
+        localStorage.setItem('khazanati_drive_file_id', driveFileId);
+        updateDriveUI(true, 'تمت المزامنة مع Google Drive بنجاح');
+        showToast('تم حفظ بياناتك وصورك في Google Drive');
+      } catch (err) {
+        console.error(err);
+        updateDriveUI(true, 'حدث خطأ أثناء الحفظ على Drive');
+        showToast('تعذّر الحفظ على Drive');
       }
     }
 
-‏    async function loadFromGoogleDrive() {
-‏      if (!driveAccessToken) {
-‏        showToast('اضغطي للموافقة السريعة على Drive ثم أعيدي الاستيراد');
-‏        connectGoogleDrive();
-‏        return;
+    async function loadFromGoogleDrive() {
+      if (!driveAccessToken) {
+        connectGoogleDrive();
+        return;
       }
-‏      try {
-‏        const existingId = await findDriveFileId();
-‏        if (!existingId) {
-‏          showToast('لا يوجد ملف خزانتي محفوظ في Drive بعد');
-‏          return;
+      try {
+        const existingId = await findDriveFileId();
+        if (!existingId) {
+          showToast('لا يوجد ملف خزانتي محفوظ في Drive بعد');
+          return;
         }
-‏        updateDriveUI(true, 'جارٍ الاستيراد من Google Drive...');
-‏        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${existingId}?alt=media`, {
-‏          headers: { Authorization: `Bearer ${driveAccessToken}` }
+        updateDriveUI(true, 'جارٍ الاستيراد من Google Drive...');
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${existingId}?alt=media`, {
+          headers: { Authorization: `Bearer ${driveAccessToken}` }
         });
-‏        if (!res.ok) throw new Error('Drive download failed');
-‏        const parsed = await res.json();
-‏        if (parsed.appState && Array.isArray(parsed.appState.items)) {
-‏          appState = parsed.appState;
-‏          persistState();
+        if (!res.ok) throw new Error('Drive download failed');
+        const parsed = await res.json();
+        if (parsed.appState && Array.isArray(parsed.appState.items)) {
+          appState = parsed.appState;
+          persistState();
         }
-‏        if (parsed.photos && typeof parsed.photos === 'object') {
-‏          for (const [id, dataUrl] of Object.entries(parsed.photos)) {
-‏            await savePhotoToDB(id, dataUrl);
+        if (parsed.photos && typeof parsed.photos === 'object') {
+          for (const [id, dataUrl] of Object.entries(parsed.photos)) {
+            await savePhotoToDB(id, dataUrl);
           }
         }
-‏        localStorage.setItem(DRIVE_LAST_SYNC_KEY, new Date().toISOString());
-‏        renderWardrobeView();
-‏        updateKpis();
-‏        updateDriveUI(true, 'تم الاستيراد من Google Drive بنجاح');
-‏        showToast('تم استرجاع خزانتك وصورك من Drive');
-‏      } catch (err) {
-‏        console.error(err);
-‏        updateDriveUI(false, 'انتهت صلاحية الجلسة — اضغطي ربط Google Drive');
-‏        showToast('تعذّر الاستيراد من Drive');
+        renderWardrobeView();
+        updateKpis();
+        updateDriveUI(true, 'تم الاستيراد من Google Drive بنجاح');
+        showToast('تم استرجاع خزانتك وصورك من Drive');
+      } catch (err) {
+        console.error(err);
+        showToast('تعذّر الاستيراد من Drive');
       }
     }
 
-‏    function renderGarmentSvg(category, colorKey, variant = 1) {
-‏      const c = COLORS[colorKey] || COLORS.blush;
-‏      const fill = c.hex, shade = c.shade, stroke = '#4d3833', rose = '#c89186', cream = '#faf6f0';
-‏      if (category === 'tops') {
-‏        if (variant === 2) return `<svg viewBox="0 0 120 120"><path d="M40 22 L22 32 L14 68 L28 73 L34 48 L34 100 L86 100 L86 48 L92 73 L106 68 L98 32 L80 22 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M40 22 L60 36 L80 22 L72 17 L60 25 L48 17 Z" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/><line x1="60" y1="36" x2="60" y2="100" stroke="${stroke}" stroke-width="1.5"/></svg>`;
-‏        return `<svg viewBox="0 0 120 120"><path d="M42 24 C30 24, 16 36, 15 54 C15 62, 23 64, 30 60 L34 48 L34 98 C48 101, 72 101, 86 98 L86 48 L90 60 C97 64, 105 62, 105 54 C104 36, 90 24, 78 24 C71 31, 49 31, 42 24 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="60" cy="37" r="2.2" fill="${rose}"/></svg>`;
+    /* =====================================================================
+       الرسومات الافتراضية وضغط الصور
+       ===================================================================== */
+    function renderGarmentSvg(category, colorKey, variant = 1) {
+      const c = COLORS[colorKey] || COLORS.blush;
+      const fill = c.hex, shade = c.shade, stroke = '#4d3833', rose = '#c89186', cream = '#faf6f0';
+      if (category === 'tops') {
+        if (variant === 2) return `<svg viewBox="0 0 120 120"><path d="M40 22 L22 32 L14 68 L28 73 L34 48 L34 100 L86 100 L86 48 L92 73 L106 68 L98 32 L80 22 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M40 22 L60 36 L80 22 L72 17 L60 25 L48 17 Z" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/><line x1="60" y1="36" x2="60" y2="100" stroke="${stroke}" stroke-width="1.5"/></svg>`;
+        return `<svg viewBox="0 0 120 120"><path d="M42 24 C30 24, 16 36, 15 54 C15 62, 23 64, 30 60 L34 48 L34 98 C48 101, 72 101, 86 98 L86 48 L90 60 C97 64, 105 62, 105 54 C104 36, 90 24, 78 24 C71 31, 49 31, 42 24 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="60" cy="37" r="2.2" fill="${rose}"/></svg>`;
       }
-‏      if (category === 'pants') return `<svg viewBox="0 0 120 120"><path d="M36 16 L84 16 L90 104 L65 104 L60 48 L55 104 L30 104 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="36" y="16" width="48" height="9" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
-‏      if (category === 'skirts') return `<svg viewBox="0 0 120 120"><path d="M40 18 L80 18 L96 102 C75 107, 45 107, 24 102 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="40" y="18" width="40" height="8" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
-‏      if (category === 'dresses') return `<svg viewBox="0 0 120 120"><path d="M44 16 L32 24 L20 48 L32 52 L38 36 L40 52 L24 104 C48 110, 72 110, 96 104 L80 52 L82 36 L88 52 L100 48 L88 24 L76 16 C69 24, 51 24, 44 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="39" y="50" width="42" height="6" rx="2" fill="${rose}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
-‏      if (category === 'jackets') return `<svg viewBox="0 0 120 120"><path d="M40 18 L20 28 L12 82 L26 86 L34 46 L34 102 L58 102 L58 46 L62 46 L62 102 L86 102 L86 46 L94 86 L108 82 L100 28 L80 18 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="52" cy="66" r="2.6" fill="${rose}"/><circle cx="68" cy="66" r="2.6" fill="${rose}"/></svg>`;
-‏      if (category === 'shoes') return `<svg viewBox="0 0 120 120"><path d="M20 76 C24 58, 40 50, 54 64 C66 76, 86 78, 102 82 C106 84, 106 90, 96 92 L24 92 C20 92, 18 84, 20 76 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M24 92 L24 102 L32 102 L34 92" fill="${rose}" stroke="${stroke}" stroke-width="1.6"/></svg>`;
-‏      if (category === 'bags') return `<svg viewBox="0 0 120 120"><path d="M42 42 C42 24, 78 24, 78 42" fill="none" stroke="${rose}" stroke-width="3.5"/><rect x="24" y="42" width="72" height="56" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="54" y="59" width="12" height="10" rx="3" fill="${rose}" stroke="${stroke}" stroke-width="1.5"/></svg>`;
-‏      if (category === 'hijabs') return `<svg viewBox="0 0 120 120"><path d="M24 38 C36 22, 84 22, 96 38 C104 48, 98 78, 86 92 C72 82, 46 84, 30 96 C20 80, 16 48, 24 38 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`;
-‏      return `<svg viewBox="0 0 120 120"><rect x="49" y="14" width="22" height="92" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="60" cy="60" r="22" fill="${rose}" stroke="${stroke}" stroke-width="2"/><circle cx="60" cy="60" r="16" fill="${cream}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
+      if (category === 'pants') return `<svg viewBox="0 0 120 120"><path d="M36 16 L84 16 L90 104 L65 104 L60 48 L55 104 L30 104 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="36" y="16" width="48" height="9" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
+      if (category === 'skirts') return `<svg viewBox="0 0 120 120"><path d="M40 18 L80 18 L96 102 C75 107, 45 107, 24 102 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="40" y="18" width="40" height="8" rx="2" fill="${shade}" stroke="${stroke}" stroke-width="1.8"/></svg>`;
+      if (category === 'dresses') return `<svg viewBox="0 0 120 120"><path d="M44 16 L32 24 L20 48 L32 52 L38 36 L40 52 L24 104 C48 110, 72 110, 96 104 L80 52 L82 36 L88 52 L100 48 L88 24 L76 16 C69 24, 51 24, 44 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="39" y="50" width="42" height="6" rx="2" fill="${rose}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
+      if (category === 'jackets') return `<svg viewBox="0 0 120 120"><path d="M40 18 L20 28 L12 82 L26 86 L34 46 L34 102 L58 102 L58 46 L62 46 L62 102 L86 102 L86 46 L94 86 L108 82 L100 28 L80 18 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="52" cy="66" r="2.6" fill="${rose}"/><circle cx="68" cy="66" r="2.6" fill="${rose}"/></svg>`;
+      if (category === 'shoes') return `<svg viewBox="0 0 120 120"><path d="M20 76 C24 58, 40 50, 54 64 C66 76, 86 78, 102 82 C106 84, 106 90, 96 92 L24 92 C20 92, 18 84, 20 76 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M24 92 L24 102 L32 102 L34 92" fill="${rose}" stroke="${stroke}" stroke-width="1.6"/></svg>`;
+      if (category === 'bags') return `<svg viewBox="0 0 120 120"><path d="M42 42 C42 24, 78 24, 78 42" fill="none" stroke="${rose}" stroke-width="3.5"/><rect x="24" y="42" width="72" height="56" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="54" y="59" width="12" height="10" rx="3" fill="${rose}" stroke="${stroke}" stroke-width="1.5"/></svg>`;
+      if (category === 'hijabs') return `<svg viewBox="0 0 120 120"><path d="M24 38 C36 22, 84 22, 96 38 C104 48, 98 78, 86 92 C72 82, 46 84, 30 96 C20 80, 16 48, 24 38 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`;
+      return `<svg viewBox="0 0 120 120"><rect x="49" y="14" width="22" height="92" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="60" cy="60" r="22" fill="${rose}" stroke="${stroke}" stroke-width="2"/><circle cx="60" cy="60" r="16" fill="${cream}" stroke="${stroke}" stroke-width="1.4"/></svg>`;
     }
 
-‏    function renderItemVisualHtml(item) {
-‏      if (photoCache[item.id]) return `<img src="${photoCache[item.id]}" alt="${escapeHtml(item.name)}">`;
-‏      return renderGarmentSvg(item.category, item.color, item.variant || 1);
+    function renderItemVisualHtml(item) {
+      if (photoCache[item.id]) return `<img src="${photoCache[item.id]}" alt="${escapeHtml(item.name)}">`;
+      return renderGarmentSvg(item.category, item.color, item.variant || 1);
     }
 
-‏    function compressImageFile(file, maxWidth = 800, quality = 0.78) {
-‏      return new Promise((resolve, reject) => {
-‏        const img = new Image();
-‏        const url = URL.createObjectURL(file);
-‏        img.onload = () => {
-‏          const scale = Math.min(1, maxWidth / img.width);
-‏          const canvas = document.createElement('canvas');
-‏          canvas.width = Math.round(img.width * scale);
-‏          canvas.height = Math.round(img.height * scale);
-‏          const ctx = canvas.getContext('2d');
-‏          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-‏          const dataUrl = canvas.toDataURL('image/jpeg', quality);
-‏          URL.revokeObjectURL(url);
-‏          resolve({ dataUrl, img });
+    function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          URL.revokeObjectURL(url);
+          resolve({ dataUrl, img });
         };
-‏        img.onerror = reject;
-‏        img.src = url;
+        img.onerror = reject;
+        img.src = url;
       });
     }
 
-‏    function findClosestPaletteColor(r, g, b) {
-‏      let bestKey = 'beige', bestDist = Infinity;
-‏      Object.entries(COLORS).forEach(([key, info]) => {
-‏        const hex = info.hex.replace('#', '');
-‏        const dist = (r - parseInt(hex.slice(0,2),16))**2 + (g - parseInt(hex.slice(2,4),16))**2 + (b - parseInt(hex.slice(4,6),16))**2;
-‏        if (dist < bestDist) { bestDist = dist; bestKey = key; }
+    function findClosestPaletteColor(r, g, b) {
+      let bestKey = 'beige', bestDist = Infinity;
+      Object.entries(COLORS).forEach(([key, info]) => {
+        const hex = info.hex.replace('#', '');
+        const dist = (r - parseInt(hex.slice(0,2),16))**2 + (g - parseInt(hex.slice(2,4),16))**2 + (b - parseInt(hex.slice(4,6),16))**2;
+        if (dist < bestDist) { bestDist = dist; bestKey = key; }
       });
-‏      return bestKey;
+      return bestKey;
     }
 
-‏    async function handlePhotoUpload(inputEl) {
-‏      const file = inputEl && inputEl.files && inputEl.files[0];
-‏      const noteEl = document.getElementById('upload-status-note');
-‏      if (!file) return;
-‏      try {
-‏        const { dataUrl, img } = await compressImageFile(file, 800, 0.78);
-‏        pendingUploadDataUrl = dataUrl;
-‏        refreshAddPreview();
-‏        const c = document.createElement('canvas');
-‏        c.width = 24; c.height = 24;
-‏        const ctx = c.getContext('2d');
-‏        ctx.drawImage(img, 0, 0, 24, 24);
-‏        const data = ctx.getImageData(6, 6, 12, 12).data;
-‏        let r = 0, g = 0, b = 0, cnt = 0;
-‏        for (let i = 0; i < data.length; i += 4) {
-‏          if (data[i+3] > 128) { r += data[i]; g += data[i+1]; b += data[i+2]; cnt++; }
+    async function handlePhotoUpload(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      const noteEl = document.getElementById('upload-status-note');
+      if (!file) return;
+      try {
+        const { dataUrl, img } = await compressImageFile(file, 800, 0.78);
+        pendingUploadDataUrl = dataUrl;
+        refreshAddPreview();
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 24;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const data = ctx.getImageData(6, 6, 12, 12).data;
+        let r = 0, g = 0, b = 0, cnt = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i+3] > 128) { r += data[i]; g += data[i+1]; b += data[i+2]; cnt++; }
         }
-‏        if (cnt > 0) {
-‏          const detected = findClosestPaletteColor(r/cnt, g/cnt, b/cnt);
-‏          document.getElementById('input-item-color').value = detected;
-‏          if (noteEl) noteEl.textContent = `تم ضغط الصورة وتحديد أقرب لون: ${COLORS[detected].name}`;
+        if (cnt > 0) {
+          const detected = findClosestPaletteColor(r/cnt, g/cnt, b/cnt);
+          document.getElementById('input-item-color').value = detected;
+          if (noteEl) noteEl.textContent = `تم ضغط الصورة وتحديد أقرب لون: ${COLORS[detected].name}`;
         }
-‏      } catch (e) {
-‏        if (noteEl) noteEl.textContent = 'تم تجهيز الصورة.';
+      } catch (e) {
+        if (noteEl) noteEl.textContent = 'تم تجهيز الصورة.';
       }
     }
 
-‏    function getItemById(id) { return appState.items.find((it) => it.id === id) || null; }
-‏    function getItemsByCategory(cat) { return appState.items.filter((it) => it.category === cat); }
+    /* =====================================================================
+       بقية منطق التطبيق (الخزانة، المنسق، المناسبات، المساعد، الإحصائيات)
+       ===================================================================== */
+    function getItemById(id) { return appState.items.find((it) => it.id === id) || null; }
+    function getItemsByCategory(cat) { return appState.items.filter((it) => it.category === cat); }
 
-‏    function switchView(viewName) {
-‏      activeView = viewName;
-‏      document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.view === viewName));
-‏      document.querySelectorAll('.view-panel').forEach((p) => p.classList.toggle('is-active', p.id === `view-${viewName}`));
-‏      if (viewName === 'builder') renderBuilderView();
-‏      if (viewName === 'planner') renderPlannerView();
-‏      if (viewName === 'assistant') renderAssistantView();
-‏      if (viewName === 'stats') renderStatsView();
-‏      refreshLucideIcons();
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.nav-tab').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.view === viewName));
+      document.querySelectorAll('.view-panel').forEach((p) => p.classList.toggle('is-active', p.id === `view-${viewName}`));
+      if (viewName === 'builder') renderBuilderView();
+      if (viewName === 'planner') renderPlannerView();
+      if (viewName === 'assistant') renderAssistantView();
+      if (viewName === 'stats') renderStatsView();
+      refreshLucideIcons();
     }
 
-‏    function updateKpis() {
-‏      document.getElementById('kpi-total-items').textContent = String(appState.items.length);
-‏      document.getElementById('kpi-total-outfits').textContent = String(appState.outfits.length);
-‏      document.getElementById('nav-count-wardrobe').textContent = String(appState.items.length);
-‏      document.getElementById('nav-count-outfits').textContent = String(appState.outfits.length);
-‏      const planned = WEEKDAYS.filter((d) => appState.calendar[d.id] && appState.calendar[d.id].outfitId).length;
-‏      document.getElementById('kpi-planned-days').textContent = `${planned} / 7`;
-‏      const sorted = [...appState.items].sort((a, b) => (b.wears || 0) - (a.wears || 0));
-‏      document.getElementById('kpi-top-item').textContent = sorted[0] ? `${sorted[0].name} (${sorted[0].wears || 0})` : '—';
+    function updateKpis() {
+      document.getElementById('kpi-total-items').textContent = String(appState.items.length);
+      document.getElementById('kpi-total-outfits').textContent = String(appState.outfits.length);
+      document.getElementById('nav-count-wardrobe').textContent = String(appState.items.length);
+      document.getElementById('nav-count-outfits').textContent = String(appState.outfits.length);
+      const planned = WEEKDAYS.filter((d) => appState.calendar[d.id] && appState.calendar[d.id].outfitId).length;
+      document.getElementById('kpi-planned-days').textContent = `${planned} / 7`;
+      const sorted = [...appState.items].sort((a, b) => (b.wears || 0) - (a.wears || 0));
+      document.getElementById('kpi-top-item').textContent = sorted[0] ? `${sorted[0].name} (${sorted[0].wears || 0})` : '—';
     }
 
-‏    function toggleAddDrawer(forceOpen) {
-‏      const drawer = document.getElementById('add-drawer');
-‏      const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('is-open');
-‏      drawer.classList.toggle('is-open', open);
-‏      if (open) refreshAddPreview();
+    function toggleAddDrawer(forceOpen) {
+      const drawer = document.getElementById('add-drawer');
+      const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('is-open');
+      drawer.classList.toggle('is-open', open);
+      if (open) refreshAddPreview();
     }
 
-‏    function refreshAddPreview() {
-‏      const box = document.getElementById('upload-preview-box');
-‏      if (pendingUploadDataUrl) box.innerHTML = `<img src="${pendingUploadDataUrl}" alt="معاينة">`;
-‏      else box.innerHTML = renderGarmentSvg(document.getElementById('input-item-category').value, document.getElementById('input-item-color').value, 1);
+    function refreshAddPreview() {
+      const box = document.getElementById('upload-preview-box');
+      if (pendingUploadDataUrl) box.innerHTML = `<img src="${pendingUploadDataUrl}" alt="معاينة">`;
+      else box.innerHTML = renderGarmentSvg(document.getElementById('input-item-category').value, document.getElementById('input-item-color').value, 1);
     }
 
-‏    async function saveNewItem() {
-‏      const nameEl = document.getElementById('input-item-name');
-‏      const name = nameEl.value.trim();
-‏      const errEl = document.getElementById('add-form-error');
-‏      if (name.length < 2) { errEl.textContent = 'يرجى كتابة اسم واضح للقطعة.'; return; }
-‏      errEl.textContent = '';
-‏      const newId = `item-${Date.now()}`;
-‏      const newItem = {
-‏        id: newId, name,
-‏        category: document.getElementById('input-item-category').value,
-‏        color: document.getElementById('input-item-color').value,
-‏        season: document.getElementById('input-item-season').value,
-‏        style: document.getElementById('input-item-style').value,
-‏        wears: 0, variant: (appState.items.length % 3) + 1
+    async function saveNewItem() {
+      const nameEl = document.getElementById('input-item-name');
+      const name = nameEl.value.trim();
+      const errEl = document.getElementById('add-form-error');
+      if (name.length < 2) { errEl.textContent = 'يرجى كتابة اسم واضح للقطعة.'; return; }
+      errEl.textContent = '';
+      const newId = `item-${Date.now()}`;
+      const newItem = {
+        id: newId, name,
+        category: document.getElementById('input-item-category').value,
+        color: document.getElementById('input-item-color').value,
+        season: document.getElementById('input-item-season').value,
+        style: document.getElementById('input-item-style').value,
+        wears: 0, variant: (appState.items.length % 3) + 1
       };
-‏      if (pendingUploadDataUrl) {
-‏        await savePhotoToDB(newId, pendingUploadDataUrl);
-‏        pendingUploadDataUrl = null;
+      if (pendingUploadDataUrl) {
+        await savePhotoToDB(newId, pendingUploadDataUrl);
+        pendingUploadDataUrl = null;
       }
-‏      appState.items.unshift(newItem);
-‏      nameEl.value = '';
-‏      document.getElementById('input-item-photo').value = '';
-‏      persistState();
-‏      toggleAddDrawer(false);
-‏      renderWardrobeView();
-‏      updateKpis();
-‏      showToast(`تمت إضافة «${newItem.name}» وحفظها`);
+      appState.items.unshift(newItem);
+      nameEl.value = '';
+      document.getElementById('input-item-photo').value = '';
+      persistState();
+      toggleAddDrawer(false);
+      renderWardrobeView();
+      updateKpis();
+      showToast(`تمت إضافة «${newItem.name}» وحفظها`);
     }
 
-‏    function renderWardrobeFiltersSetup() {
-‏      document.getElementById('category-filter-chips').innerHTML = Object.entries(CATEGORIES).map(([k, info]) => {
-‏        const cnt = k === 'all' ? appState.items.length : getItemsByCategory(k).length;
-‏        return `<button type="button" class="chip ${filters.category === k ? 'is-active' : ''}" onclick="setCategoryFilter('${k}')"><i data-lucide="${info.icon}" width="15" height="15"></i>${info.label} (${cnt})</button>`;
-‏      }).join('');
-‏      const allBtn = `<button type="button" class="chip ${filters.color === 'all' ? 'is-active' : ''}" onclick="setColorFilter('all')">الكل</button>`;
-‏      const sw = Object.entries(COLORS).map(([k, info]) => `<button type="button" class="swatch-btn ${filters.color === k ? 'is-active' : ''}" style="background:${info.hex};" title="${info.name}" onclick="setColorFilter('${k}')"></button>`).join('');
-‏      document.getElementById('color-filter-swatches').innerHTML = allBtn + sw;
+    function renderWardrobeFiltersSetup() {
+      document.getElementById('category-filter-chips').innerHTML = Object.entries(CATEGORIES).map(([k, info]) => {
+        const cnt = k === 'all' ? appState.items.length : getItemsByCategory(k).length;
+        return `<button type="button" class="chip ${filters.category === k ? 'is-active' : ''}" onclick="setCategoryFilter('${k}')"><i data-lucide="${info.icon}" width="15" height="15"></i>${info.label} (${cnt})</button>`;
+      }).join('');
+      const allBtn = `<button type="button" class="chip ${filters.color === 'all' ? 'is-active' : ''}" onclick="setColorFilter('all')">الكل</button>`;
+      const sw = Object.entries(COLORS).map(([k, info]) => `<button type="button" class="swatch-btn ${filters.color === k ? 'is-active' : ''}" style="background:${info.hex};" title="${info.name}" onclick="setColorFilter('${k}')"></button>`).join('');
+      document.getElementById('color-filter-swatches').innerHTML = allBtn + sw;
     }
 
-‏    function setCategoryFilter(k) { filters.category = k; renderWardrobeView(); }
-‏    function setColorFilter(k) { filters.color = k; renderWardrobeView(); }
-‏    function applyWardrobeFilters() {
-‏      filters.search = document.getElementById('filter-search').value.trim().toLowerCase();
-‏      filters.season = document.getElementById('filter-season').value;
-‏      filters.style = document.getElementById('filter-style').value;
-‏      renderWardrobeGridOnly();
+    function setCategoryFilter(k) { filters.category = k; renderWardrobeView(); }
+    function setColorFilter(k) { filters.color = k; renderWardrobeView(); }
+    function applyWardrobeFilters() {
+      filters.search = document.getElementById('filter-search').value.trim().toLowerCase();
+      filters.season = document.getElementById('filter-season').value;
+      filters.style = document.getElementById('filter-style').value;
+      renderWardrobeGridOnly();
     }
-‏    function clearWardrobeFilters() {
-‏      filters = { category: 'all', search: '', season: 'all', style: 'all', color: 'all' };
-‏      document.getElementById('filter-search').value = '';
-‏      document.getElementById('filter-season').value = 'all';
-‏      document.getElementById('filter-style').value = 'all';
-‏      renderWardrobeView();
+    function clearWardrobeFilters() {
+      filters = { category: 'all', search: '', season: 'all', style: 'all', color: 'all' };
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-season').value = 'all';
+      document.getElementById('filter-style').value = 'all';
+      renderWardrobeView();
     }
 
-‏    function renderWardrobeGridOnly() {
-‏      const grid = document.getElementById('wardrobe-grid');
-‏      const list = appState.items.filter((it) => {
-‏        if (filters.category !== 'all' && it.category !== filters.category) return false;
-‏        if (filters.color !== 'all' && it.color !== filters.color) return false;
-‏        if (filters.season !== 'all' && it.season !== 'all' && it.season !== filters.season) return false;
-‏        if (filters.style !== 'all' && it.style !== filters.style) return false;
-‏        if (filters.search && !it.name.toLowerCase().includes(filters.search)) return false;
-‏        return true;
+    function renderWardrobeGridOnly() {
+      const grid = document.getElementById('wardrobe-grid');
+      const list = appState.items.filter((it) => {
+        if (filters.category !== 'all' && it.category !== filters.category) return false;
+        if (filters.color !== 'all' && it.color !== filters.color) return false;
+        if (filters.season !== 'all' && it.season !== 'all' && it.season !== filters.season) return false;
+        if (filters.style !== 'all' && it.style !== filters.style) return false;
+        if (filters.search && !it.name.toLowerCase().includes(filters.search)) return false;
+        return true;
       });
-‏      if (!list.length) {
-‏        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>لا توجد قطع مطابقة</strong><button type="button" class="btn btn-primary btn-sm" onclick="clearWardrobeFilters()">عرض الكل</button></div>`;
-‏        refreshLucideIcons(); return;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>لا توجد قطع مطابقة</strong><button type="button" class="btn btn-primary btn-sm" onclick="clearWardrobeFilters()">عرض الكل</button></div>`;
+        refreshLucideIcons(); return;
       }
-‏      grid.innerHTML = list.map((it) => {
-‏        const col = COLORS[it.color] || COLORS.beige;
-‏        return `<article class="garment-card">
-‏          <div class="garment-stage">${renderItemVisualHtml(it)}
-‏            <span class="wear-pill"><i data-lucide="repeat" width="12" height="12"></i>${it.wears || 0} مرة</span>
-‏            <span class="color-pill-tag"><span class="color-dot" style="background:${col.hex};"></span>${col.name}</span>
-‏          </div>
-‏          <div class="garment-body">
-‏            <h3 class="garment-title">${escapeHtml(it.name)}</h3>
-‏            <div class="garment-meta"><span class="meta-tag">${CATEGORIES[it.category].label}</span><span class="meta-tag">${SEASONS[it.season] || SEASONS.all}</span><span class="meta-tag">${STYLES[it.style] || STYLES.casual}</span></div>
-‏            <div class="garment-actions">
-‏              <button type="button" class="btn btn-soft btn-sm" onclick="logItemWear('${it.id}')">+ ارتديت اليوم</button>
-‏              <button type="button" class="btn btn-secondary btn-sm" onclick="sendItemToBuilder('${it.id}')">نسّقيها</button>
-‏              <button type="button" class="icon-btn" title="حذف القطعة" onclick="deleteWardrobeItem('${it.id}', this)"><i data-lucide="trash-2" width="15" height="15"></i></button>
-‏            </div>
-‏          </div>
-‏        </article>`;
-‏      }).join('');
-‏      refreshLucideIcons();
+      grid.innerHTML = list.map((it) => {
+        const col = COLORS[it.color] || COLORS.beige;
+        return `<article class="garment-card">
+          <div class="garment-stage">${renderItemVisualHtml(it)}
+            <span class="wear-pill"><i data-lucide="repeat" width="12" height="12"></i>${it.wears || 0} مرة</span>
+            <span class="color-pill-tag"><span class="color-dot" style="background:${col.hex};"></span>${col.name}</span>
+          </div>
+          <div class="garment-body">
+            <h3 class="garment-title">${escapeHtml(it.name)}</h3>
+            <div class="garment-meta"><span class="meta-tag">${CATEGORIES[it.category].label}</span><span class="meta-tag">${SEASONS[it.season] || SEASONS.all}</span><span class="meta-tag">${STYLES[it.style] || STYLES.casual}</span></div>
+            <div class="garment-actions">
+              <button type="button" class="btn btn-soft btn-sm" onclick="logItemWear('${it.id}')">+ ارتديت اليوم</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="sendItemToBuilder('${it.id}')">نسّقيها</button>
+              <button type="button" class="icon-btn" title="حذف القطعة" onclick="deleteWardrobeItem('${it.id}', this)"><i data-lucide="trash-2" width="15" height="15"></i></button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      refreshLucideIcons();
     }
 
-‏    function renderWardrobeView() { renderWardrobeFiltersSetup(); renderWardrobeGridOnly(); }
-‏    function logItemWear(id) {
-‏      const it = getItemById(id); if (!it) return;
-‏      it.wears = (it.wears || 0) + 1;
-‏      persistState(); renderWardrobeGridOnly(); updateKpis();
-‏      showToast(`تم تسجيل ارتداء «${it.name}»`);
+    function renderWardrobeView() { renderWardrobeFiltersSetup(); renderWardrobeGridOnly(); }
+    function logItemWear(id) {
+      const it = getItemById(id); if (!it) return;
+      it.wears = (it.wears || 0) + 1;
+      persistState(); renderWardrobeGridOnly(); updateKpis();
+      showToast(`تم تسجيل ارتداء «${it.name}»`);
     }
 
-‏    async function deleteWardrobeItem(id, btnEl) {
-‏      if (btnEl.dataset.armed !== 'true') {
-‏        btnEl.dataset.armed = 'true';
-‏        btnEl.style.background = 'var(--error-bg)';
-‏        btnEl.style.color = 'var(--error)';
-‏        showToast('اضغطي مرة أخرى لتأكيد الحذف');
-‏        setTimeout(() => {
-‏          if (btnEl.dataset.armed === 'true') {
-‏            btnEl.dataset.armed = 'false';
-‏            btnEl.style.background = '';
-‏            btnEl.style.color = '';
+    async function deleteWardrobeItem(id, btnEl) {
+      if (btnEl.dataset.armed !== 'true') {
+        btnEl.dataset.armed = 'true';
+        btnEl.style.background = 'var(--error-bg)';
+        btnEl.style.color = 'var(--error)';
+        showToast('اضغطي مرة أخرى لتأكيد الحذف');
+        setTimeout(() => {
+          if (btnEl.dataset.armed === 'true') {
+            btnEl.dataset.armed = 'false';
+            btnEl.style.background = '';
+            btnEl.style.color = '';
           }
         }, 4000);
-‏        return;
+        return;
       }
-‏      appState.items = appState.items.filter((it) => it.id !== id);
-‏      appState.outfits.forEach((o) => {
-‏        Object.keys(o.slots).forEach((k) => { if (o.slots[k] === id) o.slots[k] = null; });
+      appState.items = appState.items.filter((it) => it.id !== id);
+      // تنظيف مراجع القطعة المحذوفة من الإطلالات
+      appState.outfits.forEach((o) => {
+        Object.keys(o.slots).forEach((k) => { if (o.slots[k] === id) o.slots[k] = null; });
       });
-‏      await deletePhotoFromDB(id);
-‏      persistState(); renderWardrobeView(); updateKpis();
-‏      showToast('تم حذف القطعة وتنظيف مراجعها');
+      await deletePhotoFromDB(id);
+      persistState(); renderWardrobeView(); updateKpis();
+      showToast('تم حذف القطعة وتنظيف مراجعها');
     }
 
-‏    function sendItemToBuilder(id) {
-‏      const it = getItemById(id); if (!it) return;
-‏      const map = { tops:'top', pants:'bottom', skirts:'bottom', dresses:'dress', jackets:'jacket', shoes:'shoes', bags:'bag', hijabs:'hijab', accessories:'accessories' };
-‏      const slot = map[it.category] || 'top';
-‏      builderMode = slot === 'dress' ? 'dress' : (slot === 'top' || slot === 'bottom' ? 'separates' : builderMode);
-‏      builderSlots[slot] = it.id; activeBuilderSlot = slot;
-‏      switchView('builder');
+    function sendItemToBuilder(id) {
+      const it = getItemById(id); if (!it) return;
+      const map = { tops:'top', pants:'bottom', skirts:'bottom', dresses:'dress', jackets:'jacket', shoes:'shoes', bags:'bag', hijabs:'hijab', accessories:'accessories' };
+      const slot = map[it.category] || 'top';
+      builderMode = slot === 'dress' ? 'dress' : (slot === 'top' || slot === 'bottom' ? 'separates' : builderMode);
+      builderSlots[slot] = it.id; activeBuilderSlot = slot;
+      switchView('builder');
     }
 
-‏    function getSlotConfig() {
-‏      if (builderMode === 'dress') return [
-‏        { key:'dress', label:'الفستان', categories:['dresses'], optional:false },
-‏        { key:'jacket', label:'الجاكيت / المعطف', categories:['jackets'], optional:true },
-‏        { key:'hijab', label:'الحجاب / الشال', categories:['hijabs'], optional:true },
-‏        { key:'bag', label:'الحقيبة', categories:['bags'], optional:false },
-‏        { key:'shoes', label:'الحذاء', categories:['shoes'], optional:false },
-‏        { key:'accessories', label:'الإكسسوارات', categories:['accessories'], optional:true }
+    function getSlotConfig() {
+      if (builderMode === 'dress') return [
+        { key:'dress', label:'الفستان', categories:['dresses'], optional:false },
+        { key:'jacket', label:'الجاكيت / المعطف', categories:['jackets'], optional:true },
+        { key:'hijab', label:'الحجاب / الشال', categories:['hijabs'], optional:true },
+        { key:'bag', label:'الحقيبة', categories:['bags'], optional:false },
+        { key:'shoes', label:'الحذاء', categories:['shoes'], optional:false },
+        { key:'accessories', label:'الإكسسوارات', categories:['accessories'], optional:true }
       ];
-‏      return [
-‏        { key:'top', label:'القطعة العلوية', categories:['tops'], optional:false },
-‏        { key:'bottom', label:'القطعة السفلية', categories:['pants','skirts'], optional:false },
-‏        { key:'jacket', label:'الجاكيت / المعطف', categories:['jackets'], optional:true },
-‏        { key:'hijab', label:'الحجاب / الشال', categories:['hijabs'], optional:true },
-‏        { key:'bag', label:'الحقيبة', categories:['bags'], optional:false },
-‏        { key:'shoes', label:'الحذاء', categories:['shoes'], optional:false },
-‏        { key:'accessories', label:'الإكسسوارات', categories:['accessories'], optional:true }
+      return [
+        { key:'top', label:'القطعة العلوية', categories:['tops'], optional:false },
+        { key:'bottom', label:'القطعة السفلية', categories:['pants','skirts'], optional:false },
+        { key:'jacket', label:'الجاكيت / المعطف', categories:['jackets'], optional:true },
+        { key:'hijab', label:'الحجاب / الشال', categories:['hijabs'], optional:true },
+        { key:'bag', label:'الحقيبة', categories:['bags'], optional:false },
+        { key:'shoes', label:'الحذاء', categories:['shoes'], optional:false },
+        { key:'accessories', label:'الإكسسوارات', categories:['accessories'], optional:true }
       ];
     }
 
-‏    function toggleBuilderDressMode() {
-‏      builderMode = builderMode === 'separates' ? 'dress' : 'separates';
-‏      activeBuilderSlot = builderMode === 'dress' ? 'dress' : 'top';
-‏      renderBuilderView();
+    function toggleBuilderDressMode() {
+      builderMode = builderMode === 'separates' ? 'dress' : 'separates';
+      activeBuilderSlot = builderMode === 'dress' ? 'dress' : 'top';
+      renderBuilderView();
     }
-‏    function selectBuilderSlot(k) { activeBuilderSlot = k; renderBuilderView(); }
-‏    function cycleSlotItem(k, dir) {
-‏      const cfg = getSlotConfig().find((s) => s.key === k); if (!cfg) return;
-‏      const pool = appState.items.filter((it) => cfg.categories.includes(it.category));
-‏      if (!pool.length) return;
-‏      const idx = pool.findIndex((it) => it.id === builderSlots[k]);
-‏      builderSlots[k] = pool[idx === -1 ? 0 : (idx + dir + pool.length) % pool.length].id;
-‏      activeBuilderSlot = k; renderBuilderView();
+    function selectBuilderSlot(k) { activeBuilderSlot = k; renderBuilderView(); }
+    function cycleSlotItem(k, dir) {
+      const cfg = getSlotConfig().find((s) => s.key === k); if (!cfg) return;
+      const pool = appState.items.filter((it) => cfg.categories.includes(it.category));
+      if (!pool.length) return;
+      const idx = pool.findIndex((it) => it.id === builderSlots[k]);
+      builderSlots[k] = pool[idx === -1 ? 0 : (idx + dir + pool.length) % pool.length].id;
+      activeBuilderSlot = k; renderBuilderView();
     }
-‏    function assignSlotItem(k, id) { builderSlots[k] = id; renderBuilderView(); }
+    function assignSlotItem(k, id) { builderSlots[k] = id; renderBuilderView(); }
 
-‏    function evaluateOutfitHarmony(slots) {
-‏      const items = Object.values(slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
-‏      if (items.length < 2) return { score: 85, tip: 'أضيفي المزيد من القطع لاكتمال اللوحة.' };
-‏      const uColors = [...new Set(items.map((it) => it.color))];
-‏      let ok = 0, tot = 0;
-‏      for (let i=0; i<uColors.length; i++) for (let j=i+1; j<uColors.length; j++) {
-‏        tot++;
-‏        const a = COLORS[uColors[i]], b = COLORS[uColors[j]];
-‏        if (a && b && (a.pairs.includes(uColors[j]) || b.pairs.includes(uColors[i]))) ok++;
+    function evaluateOutfitHarmony(slots) {
+      const items = Object.values(slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
+      if (items.length < 2) return { score: 85, tip: 'أضيفي المزيد من القطع لاكتمال اللوحة.' };
+      const uColors = [...new Set(items.map((it) => it.color))];
+      let ok = 0, tot = 0;
+      for (let i=0; i<uColors.length; i++) for (let j=i+1; j<uColors.length; j++) {
+        tot++;
+        const a = COLORS[uColors[i]], b = COLORS[uColors[j]];
+        if (a && b && (a.pairs.includes(uColors[j]) || b.pairs.includes(uColors[i]))) ok++;
       }
-‏      const score = Math.max(68, Math.min(99, Math.round(72 + (tot ? ok/tot : 1)*27 - (uColors.length > 4 ? 10 : 0))));
-‏      const names = uColors.slice(0,3).map((k) => COLORS[k] ? COLORS[k].name : k).join(' و');
-‏      return { score, tip: score >= 90 ? `تنسيق متناغم يجمع ${names}.` : `جربي إضافة قطعة عاجية أو بيج لرفع الانسجام.` };
+      const score = Math.max(68, Math.min(99, Math.round(72 + (tot ? ok/tot : 1)*27 - (uColors.length > 4 ? 10 : 0))));
+      const names = uColors.slice(0,3).map((k) => COLORS[k] ? COLORS[k].name : k).join(' و');
+      return { score, tip: score >= 90 ? `تنسيق متناغم يجمع ${names}.` : `جربي إضافة قطعة عاجية أو بيج لرفع الانسجام.` };
     }
 
-‏    function renderBuilderView() {
-‏      const cfg = getSlotConfig();
-‏      document.getElementById('btn-dress-mode').textContent = builderMode === 'dress' ? 'التبديل إلى القطعتين' : 'التبديل إلى الفستان';
-‏      document.getElementById('builder-slots-board').innerHTML = cfg.map((slot) => {
-‏        const it = builderSlots[slot.key] ? getItemById(builderSlots[slot.key]) : null;
-‏        return `<div class="slot-card ${activeBuilderSlot === slot.key ? 'is-selected' : ''}">
-‏          <div class="slot-header"><span>${slot.label}</span>${slot.optional && it ? `<button type="button" class="icon-btn" style="min-width:26px;min-height:26px;" onclick="assignSlotItem('${slot.key}', null)"><i data-lucide="x" width="13" height="13"></i></button>` : ''}</div>
-‏          <div class="slot-visual" onclick="selectBuilderSlot('${slot.key}')" style="cursor:pointer;">${it ? renderItemVisualHtml(it) : '<span style="font-size:0.78rem;color:var(--on-surface-variant);">اختياري</span>'}</div>
-‏          <div class="slot-name">${it ? escapeHtml(it.name) : '—'}</div>
-‏          <div class="slot-controls">
-‏            <button type="button" class="icon-btn" onclick="cycleSlotItem('${slot.key}', -1)"><i data-lucide="chevron-right" width="15" height="15"></i></button>
-‏            <button type="button" class="btn btn-soft btn-sm" style="min-height:30px;font-size:0.76rem;" onclick="selectBuilderSlot('${slot.key}')">تبديل</button>
-‏            <button type="button" class="icon-btn" onclick="cycleSlotItem('${slot.key}', 1)"><i data-lucide="chevron-left" width="15" height="15"></i></button>
-‏          </div>
-‏        </div>`;
-‏      }).join('');
-‏      const activeCfg = cfg.find((s) => s.key === activeBuilderSlot) || cfg[0];
-‏      document.getElementById('replacement-slot-title').textContent = `بدائل: ${activeCfg.label}`;
-‏      const pool = appState.items.filter((it) => activeCfg.categories.includes(it.category));
-‏      document.getElementById('replacement-picker-grid').innerHTML = pool.map((it) => `<button type="button" class="mini-pick-card ${builderSlots[activeCfg.key] === it.id ? 'is-picked' : ''}" onclick="assignSlotItem('${activeCfg.key}', '${it.id}')">${renderItemVisualHtml(it)}<span class="mini-pick-label">${escapeHtml(it.name)}</span></button>`).join('');
-‏      const obj = {}; cfg.forEach((s) => obj[s.key] = builderSlots[s.key]);
-‏      const h = evaluateOutfitHarmony(obj);
-‏      document.getElementById('harmony-score-text').textContent = `${h.score}%`;
-‏      document.getElementById('harmony-bar-fill').style.width = `${h.score}%`;
-‏      document.getElementById('harmony-tip-text').textContent = h.tip;
-‏      refreshLucideIcons();
+    function renderBuilderView() {
+      const cfg = getSlotConfig();
+      document.getElementById('btn-dress-mode').textContent = builderMode === 'dress' ? 'التبديل إلى القطعتين' : 'التبديل إلى الفستان';
+      document.getElementById('builder-slots-board').innerHTML = cfg.map((slot) => {
+        const it = builderSlots[slot.key] ? getItemById(builderSlots[slot.key]) : null;
+        return `<div class="slot-card ${activeBuilderSlot === slot.key ? 'is-selected' : ''}">
+          <div class="slot-header"><span>${slot.label}</span>${slot.optional && it ? `<button type="button" class="icon-btn" style="min-width:26px;min-height:26px;" onclick="assignSlotItem('${slot.key}', null)"><i data-lucide="x" width="13" height="13"></i></button>` : ''}</div>
+          <div class="slot-visual" onclick="selectBuilderSlot('${slot.key}')" style="cursor:pointer;">${it ? renderItemVisualHtml(it) : '<span style="font-size:0.78rem;color:var(--on-surface-variant);">اختياري</span>'}</div>
+          <div class="slot-name">${it ? escapeHtml(it.name) : '—'}</div>
+          <div class="slot-controls">
+            <button type="button" class="icon-btn" onclick="cycleSlotItem('${slot.key}', -1)"><i data-lucide="chevron-right" width="15" height="15"></i></button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:30px;font-size:0.76rem;" onclick="selectBuilderSlot('${slot.key}')">تبديل</button>
+            <button type="button" class="icon-btn" onclick="cycleSlotItem('${slot.key}', 1)"><i data-lucide="chevron-left" width="15" height="15"></i></button>
+          </div>
+        </div>`;
+      }).join('');
+      const activeCfg = cfg.find((s) => s.key === activeBuilderSlot) || cfg[0];
+      document.getElementById('replacement-slot-title').textContent = `بدائل: ${activeCfg.label}`;
+      const pool = appState.items.filter((it) => activeCfg.categories.includes(it.category));
+      document.getElementById('replacement-picker-grid').innerHTML = pool.map((it) => `<button type="button" class="mini-pick-card ${builderSlots[activeCfg.key] === it.id ? 'is-picked' : ''}" onclick="assignSlotItem('${activeCfg.key}', '${it.id}')">${renderItemVisualHtml(it)}<span class="mini-pick-label">${escapeHtml(it.name)}</span></button>`).join('');
+      const obj = {}; cfg.forEach((s) => obj[s.key] = builderSlots[s.key]);
+      const h = evaluateOutfitHarmony(obj);
+      document.getElementById('harmony-score-text').textContent = `${h.score}%`;
+      document.getElementById('harmony-bar-fill').style.width = `${h.score}%`;
+      document.getElementById('harmony-tip-text').textContent = h.tip;
+      refreshLucideIcons();
     }
 
-‏    function buildSmartOutfitSlots({ occasion='casual', season='all', mood='soft', forceItemId=null } = {}) {
-‏      const forced = forceItemId ? getItemById(forceItemId) : null;
-‏      const useDress = forced ? forced.category === 'dresses' : (occasion === 'weddings' || occasion === 'parties') && getItemsByCategory('dresses').length > 0 && Math.random() > 0.4;
-‏      const pick = (cats) => {
-‏        if (forced && cats.includes(forced.category)) return forced.id;
-‏        const pool = appState.items.filter((it) => cats.includes(it.category));
-‏        if (!pool.length) return null;
-‏        return pool.sort((a,b) => (b.wears||0) - (a.wears||0))[Math.floor(Math.random()*Math.min(3, pool.length))].id;
+    function buildSmartOutfitSlots({ occasion='casual', season='all', mood='soft', forceItemId=null } = {}) {
+      const forced = forceItemId ? getItemById(forceItemId) : null;
+      const useDress = forced ? forced.category === 'dresses' : (occasion === 'weddings' || occasion === 'parties') && getItemsByCategory('dresses').length > 0 && Math.random() > 0.4;
+      const pick = (cats, anchor) => {
+        if (forced && cats.includes(forced.category)) return forced.id;
+        const pool = appState.items.filter((it) => cats.includes(it.category));
+        if (!pool.length) return null;
+        return pool.sort((a,b) => (b.wears||0) - (a.wears||0))[Math.floor(Math.random()*Math.min(3, pool.length))].id;
       };
-‏      const slots = {};
-‏      if (useDress) slots.dress = pick(['dresses']);
-‏      else { slots.top = pick(['tops']); slots.bottom = pick(['pants','skirts']); }
-‏      slots.jacket = (season === 'winter' || occasion === 'work') ? pick(['jackets']) : null;
-‏      slots.hijab = pick(['hijabs']); slots.bag = pick(['bags']); slots.shoes = pick(['shoes']); slots.accessories = pick(['accessories']);
-‏      return { useDress, slots };
+      const slots = {};
+      if (useDress) slots.dress = pick(['dresses']);
+      else { slots.top = pick(['tops']); slots.bottom = pick(['pants','skirts']); }
+      slots.jacket = (season === 'winter' || occasion === 'work') ? pick(['jackets']) : null;
+      slots.hijab = pick(['hijabs']); slots.bag = pick(['bags']); slots.shoes = pick(['shoes']); slots.accessories = pick(['accessories']);
+      return { useDress, slots };
     }
 
-‏    function randomizeBuilderOutfit() {
-‏      const gen = buildSmartOutfitSlots({ occasion: document.getElementById('input-outfit-occasion').value, mood: 'surprise' });
-‏      builderMode = gen.useDress ? 'dress' : 'separates';
-‏      Object.assign(builderSlots, gen.slots);
-‏      renderBuilderView();
-‏      showToast('تم توليد تنسيق جديد');
+    function randomizeBuilderOutfit() {
+      const gen = buildSmartOutfitSlots({ occasion: document.getElementById('input-outfit-occasion').value, mood: 'surprise' });
+      builderMode = gen.useDress ? 'dress' : 'separates';
+      Object.assign(builderSlots, gen.slots);
+      renderBuilderView();
+      showToast('تم توليد تنسيق جديد');
     }
 
-‏    function saveCurrentOutfit() {
-‏      const cfg = getSlotConfig(); const activeSlots = {};
-‏      cfg.forEach((s) => { if (builderSlots[s.key]) activeSlots[s.key] = builderSlots[s.key]; });
-‏      const occ = document.getElementById('input-outfit-occasion').value;
-‏      const name = document.getElementById('input-outfit-name').value.trim() || `إطلالة ${OCCASIONS[occ].label} #${appState.outfits.length+1}`;
-‏      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name, occasion: occ, slots: activeSlots });
-‏      document.getElementById('input-outfit-name').value = '';
-‏      persistState(); updateKpis();
-‏      document.getElementById('builder-message').textContent = `تم حفظ «${name}».`;
-‏      showToast('تم حفظ الإطلالة');
+    function saveCurrentOutfit() {
+      const cfg = getSlotConfig(); const activeSlots = {};
+      cfg.forEach((s) => { if (builderSlots[s.key]) activeSlots[s.key] = builderSlots[s.key]; });
+      const occ = document.getElementById('input-outfit-occasion').value;
+      const name = document.getElementById('input-outfit-name').value.trim() || `إطلالة ${OCCASIONS[occ].label} #${appState.outfits.length+1}`;
+      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name, occasion: occ, slots: activeSlots });
+      document.getElementById('input-outfit-name').value = '';
+      persistState(); updateKpis();
+      document.getElementById('builder-message').textContent = `تم حفظ «${name}».`;
+      showToast('تم حفظ الإطلالة');
     }
 
-‏    function selectOccasionFilter(k) { selectedOccasionFilter = k; renderPlannerView(); }
-‏    function generateOutfitForSelectedOccasion() {
-‏      const occ = selectedOccasionFilter === 'all' ? 'casual' : selectedOccasionFilter;
-‏      const gen = buildSmartOutfitSlots({ occasion: occ });
-‏      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name: `إطلالة ${OCCASIONS[occ].label}`, occasion: occ, slots: gen.slots });
-‏      persistState(); renderPlannerView(); updateKpis(); showToast('تم اقتراح وحفظ إطلالة جديدة');
+    function selectOccasionFilter(k) { selectedOccasionFilter = k; renderPlannerView(); }
+    function generateOutfitForSelectedOccasion() {
+      const occ = selectedOccasionFilter === 'all' ? 'casual' : selectedOccasionFilter;
+      const gen = buildSmartOutfitSlots({ occasion: occ });
+      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name: `إطلالة ${OCCASIONS[occ].label}`, occasion: occ, slots: gen.slots });
+      persistState(); renderPlannerView(); updateKpis(); showToast('تم اقتراح وحفظ إطلالة جديدة');
     }
-‏    function wearSavedOutfit(id) {
-‏      const o = appState.outfits.find((x) => x.id === id); if (!o) return;
-‏      Object.values(o.slots).forEach((iid) => { const it = iid ? getItemById(iid) : null; if (it) it.wears = (it.wears||0)+1; });
-‏      persistState(); updateKpis(); showToast('تم تسجيل ارتداء الإطلالة');
+    function wearSavedOutfit(id) {
+      const o = appState.outfits.find((x) => x.id === id); if (!o) return;
+      Object.values(o.slots).forEach((iid) => { const it = iid ? getItemById(iid) : null; if (it) it.wears = (it.wears||0)+1; });
+      persistState(); updateKpis(); showToast('تم تسجيل ارتداء الإطلالة');
     }
-‏    function deleteSavedOutfit(id) {
-‏      appState.outfits = appState.outfits.filter((o) => o.id !== id);
-‏      WEEKDAYS.forEach((d) => { if (appState.calendar[d.id] && appState.calendar[d.id].outfitId === id) appState.calendar[d.id].outfitId = null; });
-‏      persistState(); renderPlannerView(); updateKpis(); showToast('تم حذف الإطلالة');
+    function deleteSavedOutfit(id) {
+      appState.outfits = appState.outfits.filter((o) => o.id !== id);
+      WEEKDAYS.forEach((d) => { if (appState.calendar[d.id] && appState.calendar[d.id].outfitId === id) appState.calendar[d.id].outfitId = null; });
+      persistState(); renderPlannerView(); updateKpis(); showToast('تم حذف الإطلالة');
     }
-‏    function assignDayOutfit(dayId, oid) {
-‏      if (!appState.calendar[dayId]) appState.calendar[dayId] = { outfitId: null, note: '' };
-‏      appState.calendar[dayId].outfitId = oid || null;
-‏      persistState(); renderWeeklyCalendar(); updateKpis();
+    function assignDayOutfit(dayId, oid) {
+      if (!appState.calendar[dayId]) appState.calendar[dayId] = { outfitId: null, note: '' };
+      appState.calendar[dayId].outfitId = oid || null;
+      persistState(); renderWeeklyCalendar(); updateKpis();
     }
-‏    function updateDayNote(dayId, val) {
-‏      if (!appState.calendar[dayId]) appState.calendar[dayId] = { outfitId: null, note: '' };
-‏      appState.calendar[dayId].note = val; persistState();
+    function updateDayNote(dayId, val) {
+      if (!appState.calendar[dayId]) appState.calendar[dayId] = { outfitId: null, note: '' };
+      appState.calendar[dayId].note = val; persistState();
     }
-‏    function autoFillWeekCalendar() {
-‏      if (!appState.outfits.length) { showToast('احفظي إطلالة أولاً'); return; }
-‏      WEEKDAYS.forEach((d, i) => { appState.calendar[d.id] = { outfitId: appState.outfits[i % appState.outfits.length].id, note: (appState.calendar[d.id]||{}).note || '' }; });
-‏      persistState(); renderWeeklyCalendar(); updateKpis(); showToast('تمت تعبئة الأسبوع');
+    function autoFillWeekCalendar() {
+      if (!appState.outfits.length) { showToast('احفظي إطلالة أولاً'); return; }
+      WEEKDAYS.forEach((d, i) => { appState.calendar[d.id] = { outfitId: appState.outfits[i % appState.outfits.length].id, note: (appState.calendar[d.id]||{}).note || '' }; });
+      persistState(); renderWeeklyCalendar(); updateKpis(); showToast('تمت تعبئة الأسبوع');
     }
-‏    function renderWeeklyCalendar() {
-‏      document.getElementById('weekly-calendar-grid').innerHTML = WEEKDAYS.map((day) => {
-‏        const entry = appState.calendar[day.id] || { outfitId: null, note: '' };
-‏        const o = entry.outfitId ? appState.outfits.find((x) => x.id === entry.outfitId) : null;
-‏        const items = o ? Object.values(o.slots).map((id) => id ? getItemById(id) : null).filter(Boolean).slice(0,3) : [];
-‏        return `<div class="day-card"><div class="day-title"><span>${day.label}</span></div>
-‏          <div class="outfit-collage" style="min-height:70px;">${items.length ? items.map((it) => `<div class="collage-cell">${renderItemVisualHtml(it)}</div>`).join('') : '<div style="grid-column:1/-1;text-align:center;font-size:0.78rem;color:var(--on-surface-variant);">—</div>'}</div>
-‏          <select class="select" style="min-height:36px;font-size:0.82rem;" onchange="assignDayOutfit('${day.id}', this.value)"><option value="">— غير مجدول —</option>${appState.outfits.map((x) => `<option value="${x.id}" ${entry.outfitId===x.id?'selected':''}>${escapeHtml(x.name)}</option>`).join('')}</select>
-‏          <input class="input" type="text" style="min-height:34px;font-size:0.8rem;" value="${escapeHtml(entry.note)}" placeholder="ملاحظة…" onchange="updateDayNote('${day.id}', this.value)">
-‏        </div>`;
-‏      }).join('');
+    function renderWeeklyCalendar() {
+      document.getElementById('weekly-calendar-grid').innerHTML = WEEKDAYS.map((day) => {
+        const entry = appState.calendar[day.id] || { outfitId: null, note: '' };
+        const o = entry.outfitId ? appState.outfits.find((x) => x.id === entry.outfitId) : null;
+        const items = o ? Object.values(o.slots).map((id) => id ? getItemById(id) : null).filter(Boolean).slice(0,3) : [];
+        return `<div class="day-card"><div class="day-title"><span>${day.label}</span></div>
+          <div class="outfit-collage" style="min-height:70px;">${items.length ? items.map((it) => `<div class="collage-cell">${renderItemVisualHtml(it)}</div>`).join('') : '<div style="grid-column:1/-1;text-align:center;font-size:0.78rem;color:var(--on-surface-variant);">—</div>'}</div>
+          <select class="select" style="min-height:36px;font-size:0.82rem;" onchange="assignDayOutfit('${day.id}', this.value)"><option value="">— غير مجدول —</option>${appState.outfits.map((x) => `<option value="${x.id}" ${entry.outfitId===x.id?'selected':''}>${escapeHtml(x.name)}</option>`).join('')}</select>
+          <input class="input" type="text" style="min-height:34px;font-size:0.8rem;" value="${escapeHtml(entry.note)}" placeholder="ملاحظة…" onchange="updateDayNote('${day.id}', this.value)">
+        </div>`;
+      }).join('');
     }
-‏    function renderPlannerView() {
-‏      document.getElementById('occasions-cards-grid').innerHTML = Object.entries(OCCASIONS).map(([k,info]) => {
-‏        const cnt = appState.outfits.filter((o) => o.occasion === k).length;
-‏        return `<button type="button" class="occasion-card ${selectedOccasionFilter===k?'is-active':''}" onclick="selectOccasionFilter('${k}')"><strong>${info.label}</strong><span style="font-size:0.8rem;color:var(--on-surface-variant);">${info.desc}</span><span class="meta-tag">${cnt} إطلالات</span></button>`;
-‏      }).join('');
-‏      const list = selectedOccasionFilter === 'all' ? appState.outfits : appState.outfits.filter((o) => o.occasion === selectedOccasionFilter);
-‏      document.getElementById('saved-outfits-grid').innerHTML = list.map((o) => {
-‏        const items = Object.values(o.slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
-‏        return `<article class="outfit-card"><div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(o.name)}</strong><span class="meta-tag">${OCCASIONS[o.occasion].label}</span></div>
-‏          <div class="outfit-collage">${items.slice(0,6).map((it) => `<div class="collage-cell">${renderItemVisualHtml(it)}</div>`).join('')}</div>
-‏          <div style="display:flex;gap:6px;"><button type="button" class="btn btn-soft btn-sm" onclick="wearSavedOutfit('${o.id}')">+ ارتديتها</button><button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteSavedOutfit('${o.id}')">حذف</button></div>
-‏        </article>`;
-‏      }).join('');
-‏      renderWeeklyCalendar(); refreshLucideIcons();
+    function renderPlannerView() {
+      document.getElementById('occasions-cards-grid').innerHTML = Object.entries(OCCASIONS).map(([k,info]) => {
+        const cnt = appState.outfits.filter((o) => o.occasion === k).length;
+        return `<button type="button" class="occasion-card ${selectedOccasionFilter===k?'is-active':''}" onclick="selectOccasionFilter('${k}')"><strong>${info.label}</strong><span style="font-size:0.8rem;color:var(--on-surface-variant);">${info.desc}</span><span class="meta-tag">${cnt} إطلالات</span></button>`;
+      }).join('');
+      const list = selectedOccasionFilter === 'all' ? appState.outfits : appState.outfits.filter((o) => o.occasion === selectedOccasionFilter);
+      document.getElementById('saved-outfits-grid').innerHTML = list.map((o) => {
+        const items = Object.values(o.slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
+        return `<article class="outfit-card"><div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(o.name)}</strong><span class="meta-tag">${OCCASIONS[o.occasion].label}</span></div>
+          <div class="outfit-collage">${items.slice(0,6).map((it) => `<div class="collage-cell">${renderItemVisualHtml(it)}</div>`).join('')}</div>
+          <div style="display:flex;gap:6px;"><button type="button" class="btn btn-soft btn-sm" onclick="wearSavedOutfit('${o.id}')">+ ارتديتها</button><button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteSavedOutfit('${o.id}')">حذف</button></div>
+        </article>`;
+      }).join('');
+      renderWeeklyCalendar(); refreshLucideIcons();
     }
 
-‏    function runSmartStylist(forceId = null) {
-‏      const gen = buildSmartOutfitSlots({
-‏        occasion: document.getElementById('assist-occasion').value,
-‏        season: document.getElementById('assist-season').value,
-‏        mood: document.getElementById('assist-mood').value,
-‏        forceItemId: forceId
+    function runSmartStylist(forceId = null) {
+      const gen = buildSmartOutfitSlots({
+        occasion: document.getElementById('assist-occasion').value,
+        season: document.getElementById('assist-season').value,
+        mood: document.getElementById('assist-mood').value,
+        forceItemId: forceId
       });
-‏      assistantLastSlots = gen;
-‏      const items = Object.values(gen.slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
-‏      const h = evaluateOutfitHarmony(gen.slots);
-‏      document.getElementById('assist-reason-text').textContent = `درجة تناغم ${h.score}% — ${h.tip}`;
-‏      document.getElementById('assistant-result-board').innerHTML = items.map((it) => `<div class="slot-card"><div class="slot-header"><span>${CATEGORIES[it.category].label}</span></div><div class="slot-visual">${renderItemVisualHtml(it)}</div><div class="slot-name">${escapeHtml(it.name)}</div></div>`).join('');
+      assistantLastSlots = gen;
+      const items = Object.values(gen.slots).map((id) => id ? getItemById(id) : null).filter(Boolean);
+      const h = evaluateOutfitHarmony(gen.slots);
+      document.getElementById('assist-reason-text').textContent = `درجة تناغم ${h.score}% — ${h.tip}`;
+      document.getElementById('assistant-result-board').innerHTML = items.map((it) => `<div class="slot-card"><div class="slot-header"><span>${CATEGORIES[it.category].label}</span></div><div class="slot-visual">${renderItemVisualHtml(it)}</div><div class="slot-name">${escapeHtml(it.name)}</div></div>`).join('');
     }
-‏    function loadAssistantOutfitToBuilder() {
-‏      if (!assistantLastSlots) runSmartStylist();
-‏      builderMode = assistantLastSlots.useDress ? 'dress' : 'separates';
-‏      Object.assign(builderSlots, assistantLastSlots.slots);
-‏      switchView('builder');
+    function loadAssistantOutfitToBuilder() {
+      if (!assistantLastSlots) runSmartStylist();
+      builderMode = assistantLastSlots.useDress ? 'dress' : 'separates';
+      Object.assign(builderSlots, assistantLastSlots.slots);
+      switchView('builder');
     }
-‏    function saveAssistantOutfit() {
-‏      if (!assistantLastSlots) runSmartStylist();
-‏      const occ = document.getElementById('assist-occasion').value;
-‏      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name: `ترشيح ${OCCASIONS[occ].label}`, occasion: occ, slots: assistantLastSlots.slots });
-‏      persistState(); updateKpis(); showToast('تم حفظ الترشيح');
+    function saveAssistantOutfit() {
+      if (!assistantLastSlots) runSmartStylist();
+      const occ = document.getElementById('assist-occasion').value;
+      appState.outfits.unshift({ id: `outfit-${Date.now()}`, name: `ترشيح ${OCCASIONS[occ].label}`, occasion: occ, slots: assistantLastSlots.slots });
+      persistState(); updateKpis(); showToast('تم حفظ الترشيح');
     }
-‏    function renderColorGuide() {
-‏      document.getElementById('color-guide-grid').innerHTML = COLOR_GUIDE_DATA.map((e) => `<button type="button" class="color-guide-card ${selectedColorGuideId===e.id?'is-active':''}" onclick="selectedColorGuideId='${e.id}';renderColorGuide();"><strong>${e.title}</strong><div class="combo-swatches">${e.combos.map((c) => `<span class="combo-pill" style="background:${COLORS[c].hex};"></span>`).join('')}</div></button>`).join('');
-‏      const active = COLOR_GUIDE_DATA.find((e) => e.id === selectedColorGuideId) || COLOR_GUIDE_DATA[0];
-‏      document.getElementById('color-guide-detail').innerHTML = `<h3 style="margin:0;">${active.title}</h3><p style="margin:0;">${active.tip}</p><p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);"><strong>أفضل استخدام:</strong> ${active.occasions}</p>`;
+    function renderColorGuide() {
+      document.getElementById('color-guide-grid').innerHTML = COLOR_GUIDE_DATA.map((e) => `<button type="button" class="color-guide-card ${selectedColorGuideId===e.id?'is-active':''}" onclick="selectedColorGuideId='${e.id}';renderColorGuide();"><strong>${e.title}</strong><div class="combo-swatches">${e.combos.map((c) => `<span class="combo-pill" style="background:${COLORS[c].hex};"></span>`).join('')}</div></button>`).join('');
+      const active = COLOR_GUIDE_DATA.find((e) => e.id === selectedColorGuideId) || COLOR_GUIDE_DATA[0];
+      document.getElementById('color-guide-detail').innerHTML = `<h3 style="margin:0;">${active.title}</h3><p style="margin:0;">${active.tip}</p><p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);"><strong>أفضل استخدام:</strong> ${active.occasions}</p>`;
     }
-‏    function renderAssistantView() { if (!assistantLastSlots) runSmartStylist(); renderColorGuide(); }
+    function renderAssistantView() { if (!assistantLastSlots) runSmartStylist(); renderColorGuide(); }
 
-‏    function renderStatsView() {
-‏      const desc = [...appState.items].sort((a,b) => (b.wears||0)-(a.wears||0));
-‏      const asc = [...appState.items].sort((a,b) => (a.wears||0)-(b.wears||0));
-‏      document.getElementById('most-worn-list').innerHTML = desc.slice(0,4).map((it) => `<div class="rank-row"><div style="display:flex;align-items:center;gap:8px;"><div class="rank-thumb">${renderItemVisualHtml(it)}</div><strong>${escapeHtml(it.name)}</strong></div><span class="meta-tag">${it.wears||0} مرة</span></div>`).join('');
-‏      document.getElementById('least-worn-list').innerHTML = asc.slice(0,4).map((it) => `<div class="rank-row"><div style="display:flex;align-items:center;gap:8px;"><div class="rank-thumb">${renderItemVisualHtml(it)}</div><strong>${escapeHtml(it.name)}</strong></div><span class="meta-tag">${it.wears||0} مرة</span></div>`).join('');
-‏      if (typeof window.Chart !== 'undefined') {
-‏        const ck = Object.keys(CATEGORIES).filter((k) => k !== 'all');
-‏        if (categoryChartInstance) categoryChartInstance.destroy();
-‏        categoryChartInstance = new window.Chart(document.getElementById('chart-categories'), {
-‏          type: 'bar',
-‏          data: { labels: ck.map((k) => CATEGORIES[k].label), datasets: [{ label: 'عدد القطع', data: ck.map((k) => getItemsByCategory(k).length), backgroundColor: '#d4a59a', borderColor: '#9c5b53', borderWidth: 1, borderRadius: 8 }] },
-‏          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    function renderStatsView() {
+      const desc = [...appState.items].sort((a,b) => (b.wears||0)-(a.wears||0));
+      const asc = [...appState.items].sort((a,b) => (a.wears||0)-(b.wears||0));
+      document.getElementById('most-worn-list').innerHTML = desc.slice(0,4).map((it) => `<div class="rank-row"><div style="display:flex;align-items:center;gap:8px;"><div class="rank-thumb">${renderItemVisualHtml(it)}</div><strong>${escapeHtml(it.name)}</strong></div><span class="meta-tag">${it.wears||0} مرة</span></div>`).join('');
+      document.getElementById('least-worn-list').innerHTML = asc.slice(0,4).map((it) => `<div class="rank-row"><div style="display:flex;align-items:center;gap:8px;"><div class="rank-thumb">${renderItemVisualHtml(it)}</div><strong>${escapeHtml(it.name)}</strong></div><span class="meta-tag">${it.wears||0} مرة</span></div>`).join('');
+      if (typeof window.Chart !== 'undefined') {
+        const ck = Object.keys(CATEGORIES).filter((k) => k !== 'all');
+        if (categoryChartInstance) categoryChartInstance.destroy();
+        categoryChartInstance = new window.Chart(document.getElementById('chart-categories'), {
+          type: 'bar',
+          data: { labels: ck.map((k) => CATEGORIES[k].label), datasets: [{ label: 'عدد القطع', data: ck.map((k) => getItemsByCategory(k).length), backgroundColor: '#d4a59a', borderColor: '#9c5b53', borderWidth: 1, borderRadius: 8 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
-‏        const colK = Object.keys(COLORS);
-‏        if (colorChartInstance) colorChartInstance.destroy();
-‏        colorChartInstance = new window.Chart(document.getElementById('chart-colors'), {
-‏          type: 'doughnut',
-‏          data: { labels: colK.map((k) => COLORS[k].name), datasets: [{ data: colK.map((k) => appState.items.filter((it) => it.color === k).length), backgroundColor: colK.map((k) => COLORS[k].hex), borderColor: '#fff', borderWidth: 2 }] },
-‏          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        const colK = Object.keys(COLORS);
+        if (colorChartInstance) colorChartInstance.destroy();
+        colorChartInstance = new window.Chart(document.getElementById('chart-colors'), {
+          type: 'doughnut',
+          data: { labels: colK.map((k) => COLORS[k].name), datasets: [{ data: colK.map((k) => appState.items.filter((it) => it.color === k).length), backgroundColor: colK.map((k) => COLORS[k].hex), borderColor: '#fff', borderWidth: 2 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
       }
     }
 
-‏    function downloadFile(content, filename, type) {
-‏      const blob = new Blob([content], { type });
-‏      const a = document.createElement('a');
-‏      a.href = URL.createObjectURL(blob);
-‏      a.download = filename;
-‏      a.click();
-‏      URL.revokeObjectURL(a.href);
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
     }
-‏    function exportWardrobeData() {
-‏      const rows = ['الاسم,الفئة,اللون,الموسم,الأسلوب,مرات الارتداء'];
-‏      appState.items.forEach((it) => rows.push(`"${it.name.replace(/"/g,'""')}","${CATEGORIES[it.category].label}","${COLORS[it.color].name}","${SEASONS[it.season]}","${STYLES[it.style]}",${it.wears||0}`));
-‏      downloadFile('\uFEFF' + rows.join('\n'), 'khazanati-wardrobe.csv', 'text/csv;charset=utf-8;');
-‏      showToast('تم تصدير CSV');
+    function exportWardrobeData() {
+      const rows = ['الاسم,الفئة,اللون,الموسم,الأسلوب,مرات الارتداء'];
+      appState.items.forEach((it) => rows.push(`"${it.name.replace(/"/g,'""')}","${CATEGORIES[it.category].label}","${COLORS[it.color].name}","${SEASONS[it.season]}","${STYLES[it.style]}",${it.wears||0}`));
+      downloadFile('\uFEFF' + rows.join('\n'), 'khazanati-wardrobe.csv', 'text/csv;charset=utf-8;');
+      showToast('تم تصدير CSV');
     }
-‏    function exportJsonBackup() {
-‏      downloadFile(JSON.stringify({ appState, photos: photoCache }), 'khazanati-backup.json', 'application/json');
-‏      showToast('تم تحميل النسخة الاحتياطية الكاملة');
+    function exportJsonBackup() {
+      downloadFile(JSON.stringify({ appState, photos: photoCache }), 'khazanati-backup.json', 'application/json');
+      showToast('تم تحميل النسخة الاحتياطية الكاملة');
     }
-‏    function handleResetWardrobe(btn) {
-‏      if (btn.dataset.armed !== 'true') { btn.dataset.armed = 'true'; btn.textContent = 'تأكيد الاستعادة؟'; return; }
-‏      btn.dataset.armed = 'false'; btn.textContent = 'استعادة الافتراضي';
-‏      appState = { items: getDefaultWardrobe(), outfits: getDefaultOutfits(), calendar: getDefaultCalendar() };
-‏      persistState(); clearWardrobeFilters(); updateKpis(); showToast('تمت استعادة البيانات الافتراضية');
+    function handleResetWardrobe(btn) {
+      if (btn.dataset.armed !== 'true') { btn.dataset.armed = 'true'; btn.textContent = 'تأكيد الاستعادة؟'; return; }
+      btn.dataset.armed = 'false'; btn.textContent = 'استعادة الافتراضي';
+      appState = { items: getDefaultWardrobe(), outfits: getDefaultOutfits(), calendar: getDefaultCalendar() };
+      persistState(); clearWardrobeFilters(); updateKpis(); showToast('تمت استعادة البيانات الافتراضية');
     }
 
-‏    if ('serviceWorker' in navigator) {
-‏      window.addEventListener('load', () => {
-‏        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // تسجيل Service Worker لتطبيق الجوال PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-‏    document.addEventListener('DOMContentLoaded', async () => {
-‏      restoreState();
-‏      await loadAllPhotosFromDB();
-‏      renderWardrobeView();
-‏      updateKpis();
-‏      updateDriveUI(false, 'الحفظ المحلي مفعّل — جاهز بدون تسجيل دخول');
-‏      refreshLucideIcons();
+    document.addEventListener('DOMContentLoaded', async () => {
+      restoreState();
+      await loadAllPhotosFromDB();
+      renderWardrobeView();
+      updateKpis();
+      refreshLucideIcons();
     });
-‏  </script>
-‏</body>
+  </script>
+</body>
 </html>
