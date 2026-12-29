@@ -592,6 +592,48 @@
       .masthead { padding: var(--space-md); }
       .nav-tab { min-width: 46%; font-size: 0.85rem; }
       .status-toast { left: var(--space-sm); right: var(--space-sm); }
+
+      .wardrobe-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .garment-card { border-radius: var(--rounded-sm); }
+      .garment-stage {
+        aspect-ratio: 1 / 1;
+        padding: 6px;
+      }
+      .wear-pill {
+        top: 4px;
+        left: 4px;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.62rem;
+        gap: 2px;
+      }
+      .color-pill-tag { display: none; }
+      .garment-body { padding: 6px; gap: 4px; }
+      .garment-title {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .garment-meta { display: none; }
+      .garment-actions {
+        padding-top: 4px;
+        gap: 3px;
+      }
+      .garment-actions .btn-sm {
+        min-height: 26px;
+        padding: 0.15rem 0.35rem;
+        font-size: 0.62rem;
+        flex: 1 1 auto;
+      }
+      .garment-actions .icon-btn {
+        min-width: 26px;
+        min-height: 26px;
+      }
     }
   </style>
   <link rel="icon" type="image/jpeg" href="icon.jpeg">
@@ -1410,7 +1452,6 @@
         return;
       }
       appState.items = appState.items.filter((it) => it.id !== id);
-      // تنظيف مراجع القطعة المحذوفة من الإطلالات
       appState.outfits.forEach((o) => {
         Object.keys(o.slots).forEach((k) => { if (o.slots[k] === id) o.slots[k] = null; });
       });
